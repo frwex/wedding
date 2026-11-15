@@ -1,0 +1,105 @@
+/*
+ * Colour schemes. Every colour on the site comes from these variables.
+ * The active scheme is set by data-palette on <html> in index.html.
+ * Any element can carry data-palette (the swatches in the palette picker do this).
+ *
+ *   --bg          page background
+ *   --paper       invitation card / panels
+ *   --env         envelope front
+ *   --env-shade   envelope side folds / inside
+ *   --env-flap    envelope flap
+ *   --ink         body text
+ *   --ink-soft    secondary text
+ *   --accent      decorative accent (lines, icons)
+ *   --accent-deep headings, links, timeline dots (text-safe contrast)
+ *   --accent-soft soft fills
+ *   --seal        wax seal
+ *   --seal-deep   wax seal shadow
+ *   --line        hairlines, timeline path
+ *   --metal       secondary metallic accent
+ */
+
+[data-palette="sage"] {
+  --bg: #F4F1EA;
+  --paper: #FBF9F4;
+  --env: #DCE3D3;
+  --env-shade: #C9D3BE;
+  --env-flap: #E6EBDF;
+  --ink: #3D4637;
+  --ink-soft: #66705F;
+  --accent: #8A9A7B;
+  --accent-deep: #5E6E55;
+  --accent-soft: #DCE3D3;
+  --seal: #6B7C61;
+  --seal-deep: #45523E;
+  --line: #8A9A7B;
+  --metal: #B89B6A;
+}
+
+[data-palette="rose"] {
+  --bg: #F8F1EE;
+  --paper: #FFFBF9;
+  --env: #EBD3D0;
+  --env-shade: #DFC0BC;
+  --env-flap: #F2DEDB;
+  --ink: #4A3638;
+  --ink-soft: #7A6264;
+  --accent: #C9A0A0;
+  --accent-deep: #8E5F63;
+  --accent-soft: #F0DCDA;
+  --seal: #8E5F63;
+  --seal-deep: #6E4549;
+  --line: #C9A0A0;
+  --metal: #B89B6A;
+}
+
+[data-palette="blue"] {
+  --bg: #F3F4F2;
+  --paper: #FCFCFA;
+  --env: #D5DEE6;
+  --env-shade: #C1CDD9;
+  --env-flap: #E1E8EE;
+  --ink: #2F3D49;
+  --ink-soft: #5D6B77;
+  --accent: #8FA3B5;
+  --accent-deep: #4F6475;
+  --accent-soft: #DCE4EB;
+  --seal: #4F6475;
+  --seal-deep: #3A4B59;
+  --line: #8FA3B5;
+  --metal: #A7ADB2;
+}
+
+[data-palette="terracotta"] {
+  --bg: #F6EEE4;
+  --paper: #FCF7F1;
+  --env: #EBD3C2;
+  --env-shade: #DFBFA9;
+  --env-flap: #F1DFD2;
+  --ink: #4A2F22;
+  --ink-soft: #7A5A49;
+  --accent: #C2754F;
+  --accent-deep: #7A4A33;
+  --accent-soft: #F0DCCD;
+  --seal: #A65A3A;
+  --seal-deep: #7A4A33;
+  --line: #C2754F;
+  --metal: #7D7F55;
+}
+
+[data-palette="champagne"] {
+  --bg: #FAF6EF;
+  --paper: #FFFDF9;
+  --env: #EDE3D2;
+  --env-shade: #E0D2BC;
+  --env-flap: #F3ECDF;
+  --ink: #4A4036;
+  --ink-soft: #75695B;
+  --accent: #CDB894;
+  --accent-deep: #6E6152;
+  --accent-soft: #EFE6D6;
+  --seal: #B49A6C;
+  --seal-deep: #8C7650;
+  --line: #CDB894;
+  --metal: #A89A86;
+}

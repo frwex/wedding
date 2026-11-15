@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<!-- Colour scheme: sage | rose | blue | terracotta | champagne. Preview them all with ?palettes -->
+<html lang="da" data-palette="sage">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Emma &amp; Frederik · 17. april 2027</title>
+  <meta name="description" content="Vi skal giftes lørdag den 17. april 2027.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta property="og:title" content="Emma &amp; Frederik · 17. april 2027">
+  <meta property="og:description" content="Vi glæder os til at fejre denne store dag med jer.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Pinyon+Script&display=swap">
+
+  <link rel="stylesheet" href="css/palettes.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/envelope.css">
+  <link rel="stylesheet" href="css/content.css">
+
+  <script>document.documentElement.classList.add("js");</script>
+  <!-- Plain deferred scripts (not modules) so the page also works when opened straight from disk.
+       They run in this order after the page is parsed; main.js must stay last. -->
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/i18n.js"></script>
+  <script defer src="js/countdown.js"></script>
+  <script defer src="js/envelope.js"></script>
+  <script defer src="js/timeline.js"></script>
+  <script defer src="js/palette-picker.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body>
+  <!-- Icons, used with <use href="#..."> so they follow the colour scheme -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-heart" viewBox="0 0 24 24">
+      <path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.3 4.5 6.7 4.5c2.1 0 3.6 1.2 4.3 2.6.7-1.4 2.2-2.6 4.3-2.6 3.4 0 5.3 3.5 4 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/>
+    </symbol>
+    <symbol id="i-sprig" viewBox="0 0 120 34">
+      <path d="M4 30 C 34 24, 74 18, 116 6" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+      <path d="M20 27 q2 -10 12 -12 q-2 10 -12 12z"/>
+      <path d="M35 24.5 q8 8 18 6 q-6 -8 -18 -6z"/>
+      <path d="M50 21.5 q2 -10 12 -12 q-2 10 -12 12z"/>
+      <path d="M65 19 q8 8 18 6 q-6 -8 -18 -6z"/>
+      <path d="M80 16 q2 -9 11 -11 q-2 9 -11 11z"/>
+      <path d="M95 12.5 q7 7 15 5 q-5 -7 -15 -5z"/>
+      <path d="M107 9.5 q4 -6 10 -7 q-3 5 -10 7z"/>
+    </symbol>
+  </svg>
+
+  <a class="skip-link" href="#indhold" data-i18n="skip">Spring til indhold</a>
+
+  <div class="lang-toggle" id="lang-toggle" role="group" data-i18n-aria="languageLabel" aria-label="Vælg sprog">
+    <button type="button" data-lang="da" lang="da" aria-pressed="true">Dansk</button>
+    <span class="lang-toggle__sep" aria-hidden="true">/</span>
+    <button type="button" data-lang="en" lang="en" aria-pressed="false">English</button>
+  </div>
+
+  <!-- ===== Landing: envelope ===== -->
+  <header class="landing">
+    <div class="envelope" id="envelope">
+      <div class="envelope__back"></div>
+
+      <article class="card">
+        <div class="card__photo">
+          <!-- Replace the heart with a photo:
+               <img src="assets/photo.jpg" alt="" width="600" height="600"> -->
+          <svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>
+        </div>
+        <div class="card__text">
+          <p class="card__eyebrow" data-i18n="cardEyebrow">Vi skal giftes</p>
+          <h1 class="card__names script" data-i18n="names">Emma &amp; Frederik</h1>
+          <p class="card__date" data-i18n="cardDate">Lørdag den 17. april 2027</p>
+          <svg class="card__sprig sprig" viewBox="0 0 120 34" aria-hidden="true"><use href="#i-sprig"/></svg>
+        </div>
+      </article>
+
+      <div class="envelope__pocket" aria-hidden="true"></div>
+
+      <div class="envelope__flap" aria-hidden="true">
+        <svg viewBox="0 0 100 60" preserveAspectRatio="none">
+          <path d="M0,0 H100 V1.5 C86,22 66,46 54,54 Q50,57.5 46,54 C34,46 14,22 0,1.5 Z"/>
+        </svg>
+      </div>
+
+      <button class="seal" id="seal" type="button" aria-expanded="false"
+              data-i18n-aria="openLabel" aria-label="Åbn invitationen">
+        <span data-i18n="open" aria-hidden="true">Åbn</span>
+      </button>
+    </div>
+
+    <p class="landing__hint" id="landing-hint" data-i18n="hint">Tryk på seglet for at åbne</p>
+  </header>
+
+  <!-- ===== Content ===== -->
+  <main class="content" id="indhold" tabindex="-1">
+
+    <section class="countdown" id="countdown" data-state="counting" aria-labelledby="countdown-title">
+      <h2 class="visually-hidden" id="countdown-title" data-i18n="countdownLabel">Nedtælling til brylluppet</h2>
+      <div class="countdown__box" role="timer">
+        <div class="countdown__unit">
+          <span class="countdown__label" data-i18n="days">Dage</span>
+          <span class="countdown__num" data-unit="days">–</span>
+        </div>
+        <span class="countdown__sep" aria-hidden="true">:</span>
+        <div class="countdown__unit">
+          <span class="countdown__label" data-i18n="hours">Timer</span>
+          <span class="countdown__num" data-unit="hours">–</span>
+        </div>
+        <span class="countdown__sep" aria-hidden="true">:</span>
+        <div class="countdown__unit">
+          <span class="countdown__label" data-i18n="minutes">Minutter</span>
+          <span class="countdown__num" data-unit="minutes">–</span>
+        </div>
+      </div>
+      <p class="countdown__today script" data-i18n="today">I dag er dagen!</p>
+    </section>
+
+    <div class="divider" aria-hidden="true">
+      <svg class="icon"><use href="#i-heart"/></svg>
+      <svg class="divider__wave" viewBox="0 0 400 30" preserveAspectRatio="none">
+        <path d="M0,22 C60,4 120,30 200,16 S330,4 400,20"/>
+      </svg>
+    </div>
+
+    <section class="greeting">
+      <h2 class="greeting__title script" data-i18n="greetingTitle">Kære familie og venner</h2>
+      <p class="greeting__text" data-i18n="greetingText">Vi glæder os til at fejre denne store dag med jer.</p>
+    </section>
+
+    <section class="program" id="program" aria-labelledby="program-title">
+      <svg class="program__path" aria-hidden="true" focusable="false"><path id="program-path"/></svg>
+      <h2 class="visually-hidden" id="program-title" data-i18n="programTitle">Dagens program</h2>
+
+      <div class="week">
+        <p class="week__month" data-i18n="month">April 2027</p>
+        <ol class="week__days">
+          <li class="week__day"><span class="week__name"><span class="week__name--long" data-i18n="mon">Mandag</span><span class="week__name--short" data-i18n="monShort">Man</span></span><span class="week__num">12</span></li>
+          <li class="week__day"><span class="week__name"><span class="week__name--long" data-i18n="tue">Tirsdag</span><span class="week__name--short" data-i18n="tueShort">Tir</span></span><span class="week__num">13</span></li>
+          <li class="week__day"><span class="week__name"><span class="week__name--long" data-i18n="wed">Onsdag</span><span class="week__name--short" data-i18n="wedShort">Ons</span></span><span class="week__num">14</span></li>
+          <li class="week__day"><span class="week__name"><span class="week__name--long" data-i18n="thu">Torsdag</span><span class="week__name--short" data-i18n="thuShort">Tor</span></span><span class="week__num">15</span></li>
+          <li class="week__day"><span class="week__name"><span class="week__name--long" data-i18n="fri">Fredag</span><span class="week__name--short" data-i18n="friShort">Fre</span></span><span class="week__num">16</span></li>
+          <li class="week__day week__day--wedding"><span class="week__name"><span class="week__name--long" data-i18n="sat">Lørdag</span><span class="week__name--short" data-i18n="satShort">Lør</span></span><span class="week__num" id="wedding-heart"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg><span>17</span></span></li>
+        </ol>
+      </div>
+
+      <ol class="timeline" id="timeline">
+        <li class="event">
+          <span class="event__dot" data-dot></span>
+          <div class="event__text">
+            <time class="event__time" datetime="2027-04-17T12:30+02:00" data-i18n="ev1Time">kl. 12.30</time>
+            <h3 class="event__title" data-i18n="ev1Title">Ankomst i kirken</h3>
+          </div>
+        </li>
+        <li class="event">
+          <span class="event__dot" data-dot></span>
+          <div class="event__text">
+            <time class="event__time" datetime="2027-04-17T13:00+02:00" data-i18n="ev2Time">kl. 13.00</time>
+            <h3 class="event__title" data-i18n="ev2Title">Vielse</h3>
+          </div>
+        </li>
+        <li class="event">
+          <span class="event__dot" data-dot></span>
+          <div class="event__text">
+            <time class="event__time" datetime="2027-04-17T14:00+02:00" data-i18n="ev3Time">kl. 14.00</time>
+            <h3 class="event__title" data-i18n="ev3Title">Reception</h3>
+            <p class="event__desc" data-i18n="ev3Desc">Drinks og snacks</p>
+          </div>
+        </li>
+        <li class="event">
+          <span class="event__dot" data-dot></span>
+          <div class="event__text">
+            <time class="event__time" datetime="2027-04-17T17:00+02:00" data-i18n="ev4Time">kl. 17.00</time>
+            <h3 class="event__title" data-i18n="ev4Title">Indtjekning &amp; velkomstdrink</h3>
+          </div>
+        </li>
+        <li class="event">
+          <span class="event__dot" data-dot></span>
+          <div class="event__text">
+            <time class="event__time" datetime="2027-04-17T18:30+02:00" data-i18n="ev5Time">kl. 18.30</time>
+            <h3 class="event__title" data-i18n="ev5Title">Middag</h3>
+          </div>
+        </li>
+        <li class="event">
+          <span class="event__dot" data-dot></span>
+          <div class="event__text">
+            <time class="event__time" datetime="2027-04-17T22:30+02:00" data-i18n="ev6Time">kl. 22.30</time>
+            <h3 class="event__title" data-i18n="ev6Title">Brudevals</h3>
+          </div>
+        </li>
+        <li class="event">
+          <span class="event__dot" data-dot></span>
+          <div class="event__text">
+            <time class="event__time" datetime="2027-04-17T23:00+02:00" data-i18n="ev7Time">kl. 23.00</time>
+            <h3 class="event__title" data-i18n="ev7Title">Fest</h3>
+          </div>
+        </li>
+        <li class="event">
+          <span class="event__heart" data-dot><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></span>
+          <div class="event__text">
+            <span class="event__time" data-i18n="ev8Time">Ved midnat</span>
+            <h3 class="event__title" data-i18n="ev8Title">Natmad</h3>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="details" aria-labelledby="details-title">
+      <h2 class="rule-heading script" id="details-title" data-i18n="detailsTitle">Detaljer</h2>
+
+      <div class="details__grid">
+        <article class="detail">
+          <h3 class="detail__title" data-i18n="churchTitle">Kirken</h3>
+          <p data-i18n="churchText">Jesus Kirke, Kirkevænget 5A, 2500 København</p>
+          <!-- TODO: replace REPLACE_ME with the church address -->
+          <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Kirkevænget 5A, 2500 København" target="_blank" rel="noopener" data-i18n="mapLink">Vis på kort</a>
+        </article>
+
+        <article class="detail">
+          <h3 class="detail__title" data-i18n="venueTitle">Fest &amp; overnatning</h3>
+          <p data-i18n="venueText">[Stedets navn], [adresse]. Indtjekning fra kl. 17.00.</p>
+          <!-- TODO: replace REPLACE_ME with the venue address -->
+          <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=REPLACE_ME" target="_blank" rel="noopener" data-i18n="mapLink">Vis på kort</a>
+        </article>
+
+        <article class="detail">
+          <h3 class="detail__title" data-i18n="dressTitle">Påklædning</h3>
+          <p data-i18n="dressText">[Dresscode]</p>
+        </article>
+
+        <article class="detail">
+          <h3 class="detail__title" data-i18n="giftsTitle">Ønsker</h3>
+          <p data-i18n="giftsText">[Ønskeliste eller en kort tekst]</p>
+        </article>
+
+        <article class="detail">
+          <h3 class="detail__title" data-i18n="rsvpTitle">Tilmelding</h3>
+          <p data-i18n="rsvpText">Giv venligst besked senest [dato].</p>
+          <!-- TODO: link to your RSVP form (e.g. a Google Form) -->
+          <a class="btn btn--primary" href="https://forms.gle/REPLACE_ME" target="_blank" rel="noopener" data-i18n="rsvpButton">Svar her</a>
+        </article>
+
+        <article class="detail">
+          <h3 class="detail__title" data-i18n="contactTitle">Spørgsmål</h3>
+          <p data-i18n="contactText">Kontakt vores toastmaster [navn] på [telefon].</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="sprig-wrap"><svg class="sprig" viewBox="0 0 120 34" aria-hidden="true"><use href="#i-sprig"/></svg></div>
+    <p class="site-footer__names script" data-i18n="names">Emma &amp; Frederik</p>
+    <p data-i18n="dateNumeric">17.04.2027</p>
+  </footer>
+</body>
+</html>
