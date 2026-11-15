@@ -195,19 +195,26 @@
   color: var(--accent-deep);
 }
 
+/* Heart drawn around the 17. max-width: none overrides the global svg cap,
+   which otherwise shrank the box and shifted the heart to the left. */
 .week__day--wedding .week__num .icon {
   position: absolute;
   top: -0.2rem;
   left: -0.2rem;
   width: calc(100% + 0.4rem);
   height: calc(100% + 0.4rem);
+  max-width: none;
   color: var(--accent);
   stroke-width: 1.1;
 }
 
+/* Optical centring of the digits inside the heart: the old-style "17" glyphs sit
+   right and low in their box, and a heart's visual centre is above its box centre
+   (the lobes carry the weight). Measured in Chromium; em so it scales with the text. */
 .week__day--wedding .week__num span {
   position: relative;
-  top: -0.1rem;
+  top: -0.23em;
+  left: -0.1em;
 }
 
 @media (max-width: 30rem) {

@@ -27,7 +27,7 @@ const STRINGS = Object.freeze({
     openLabel: "Åbn invitationen",
     hint: "Tryk på seglet for at åbne",
     cardEyebrow: "Vi skal giftes",
-    cardDate: "Lørdag den 17. april 2027",
+    cardDate: "Lørdag d. 17. april 2027",
 
     countdownLabel: "Nedtælling til brylluppet",
     days: "Dage",
@@ -60,7 +60,7 @@ const STRINGS = Object.freeze({
     detailsTitle: "Detaljer",
     mapLink: "Vis på kort",
     churchTitle: "Kirken",
-    churchText: "[Kirkens navn], [adresse]",
+    churchText: "Jesuskirken, Kirkevænget 5A, 2500 København",
     venueTitle: "Fest & overnatning",
     venueText: "[Stedets navn], [adresse]. Indtjekning fra kl. 17.00.",
     dressTitle: "Påklædning",
@@ -74,7 +74,7 @@ const STRINGS = Object.freeze({
     contactText: "Kontakt vores toastmaster [navn] på [telefon].",
   }),
   en: Object.freeze({
-    pageTitle: "[Navn] & [Navn] · 17 April 2027",
+    pageTitle: "Emma & Frederik · 17 April 2027",
     skip: "Skip to content",
     languageLabel: "Choose language",
 
@@ -82,7 +82,7 @@ const STRINGS = Object.freeze({
     openLabel: "Open the invitation",
     hint: "Tap the seal to open",
     cardEyebrow: "We're getting married",
-    cardDate: "Saturday 17 April 2027",
+    cardDate: "Saturday the 17th of April 2027",
 
     countdownLabel: "Countdown to the wedding",
     days: "Days",
@@ -114,7 +114,7 @@ const STRINGS = Object.freeze({
     detailsTitle: "Details",
     mapLink: "Show on map",
     churchTitle: "The church",
-    churchText: "[Church name], [address]",
+    churchText: "Jesus Church, Kirkevænget 5A, 2500 København",
     venueTitle: "Party & overnight stay",
     venueText: "[Venue name], [address]. Check-in from 17:00.",
     dressTitle: "Dress code",
