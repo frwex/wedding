@@ -276,11 +276,11 @@
   height: 100%;
 }
 
+/* No background: the winding line passes behind the text box, and a background would
+   hide part of the line there, as if it were clipped. The text is still drawn above it. */
 .event__text {
   display: grid;
   padding: 0.3rem 0.6rem;
-  border-radius: 0.75rem;
-  background: var(--bg);
   transition: opacity 0.6s ease, transform 0.6s ease;
 }
 

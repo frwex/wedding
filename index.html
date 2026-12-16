@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<!-- Colour scheme: sage | rose | blue | terracotta | champagne. Preview them all with ?palettes -->
-<html lang="da" data-palette="sage">
+<!-- Colour scheme: invitation | sage | rose | blue | terracotta | champagne. Preview them all with ?palettes -->
+<html lang="da" data-palette="invitation">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -60,7 +60,190 @@
   <!-- ===== Landing: envelope ===== -->
   <header class="landing">
     <div class="envelope" id="envelope">
-      <div class="envelope__back"></div>
+      <!-- Shared paint for the envelope. Lives inside .envelope so the colours follow the palette. -->
+      <svg class="envelope__defs" width="0" height="0" aria-hidden="true" focusable="false">
+        <defs>
+          <!-- Fine paper grain, blended into whatever it's applied to -->
+          <filter id="env-paper" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+            <feTurbulence type="fractalNoise" baseFrequency="3.6" numOctaves="2" seed="7" result="noise"/>
+            <feColorMatrix in="noise" type="matrix"
+                           values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0.17 0 0 0 -0.055" result="specks"/>
+            <feComposite in="specks" in2="SourceAlpha" operator="in" result="grain"/>
+            <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="grain"/></feMerge>
+          </filter>
+          <!-- Soft shadow where the bottom fold lies over the side folds -->
+          <filter id="env-fold-shadow" x="-5%" y="-15%" width="110%" height="130%">
+            <feDropShadow dx="0" dy="-0.2" stdDeviation="0.7" flood-color="#000" flood-opacity="0.16"/>
+          </filter>
+
+          <linearGradient id="env-g-side-l" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" class="env-stop-shade-light"/>
+            <stop offset="1" class="env-stop-shade-dark"/>
+          </linearGradient>
+          <linearGradient id="env-g-side-r" x1="1" y1="0" x2="0" y2="0">
+            <stop offset="0" class="env-stop-shade-light"/>
+            <stop offset="1" class="env-stop-shade-dark"/>
+          </linearGradient>
+          <linearGradient id="env-g-bottom" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0" class="env-stop-front-dark"/>
+            <stop offset="1" class="env-stop-front-light"/>
+          </linearGradient>
+          <linearGradient id="env-g-flap" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" class="env-stop-flap-light"/>
+            <stop offset="1" class="env-stop-flap-dark"/>
+          </linearGradient>
+          <linearGradient id="env-g-inside" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" class="env-stop-inside-dark"/>
+            <stop offset="0.6" class="env-stop-inside-light"/>
+          </linearGradient>
+
+          <!-- Scalloped flap (viewBox 150 x 64): a gentle sweep from each corner, a rounded
+               shoulder, a soft notch and a round tongue whose tip (75,63) runs in under the
+               seal. Built from tangent arcs so the edge is perfectly smooth. Both faces of the
+               flap, the liner and the paper-edge highlight all use these two paths. -->
+          <path id="env-flap-shape" d="M0,0 H150 L150,1.2 A110,110 0 0 0 122.58,29.66 A9,9 0 0 1 113.12,33.46 A20,20 0 0 0 88.9,50.64 A14,14 0 0 1 75,63 A14,14 0 0 1 61.1,50.64 A20,20 0 0 0 36.88,33.46 A9,9 0 0 1 27.42,29.66 A110,110 0 0 0 0,1.2 Z"/>
+          <path id="env-flap-edge" d="M150,1.2 A110,110 0 0 0 122.58,29.66 A9,9 0 0 1 113.12,33.46 A20,20 0 0 0 88.9,50.64 A14,14 0 0 1 75,63 A14,14 0 0 1 61.1,50.64 A20,20 0 0 0 36.88,33.46 A9,9 0 0 1 27.42,29.66 A110,110 0 0 0 0,1.2"/>
+          <clipPath id="env-flap-clip"><use href="#env-flap-shape"/></clipPath>
+
+          <!-- Envelope liner: a toile repeat in the spirit of the printed invitation (peonies,
+               leaves, swallows), revealed when the flap opens. The lines take the palette's colours. -->
+          <!-- Leaf: base at 0,0 pointing right, 10 long -->
+          <g id="toile-leaf">
+            <path class="toile-line" d="M0,0 C2,-2.7 6.6,-3.5 10,-0.2 C6.7,1.9 2.4,2.2 0,0Z"/>
+            <path class="toile-line" d="M0.5,-0.05 C3.6,-0.7 6.6,-0.8 9.5,-0.25"/>
+            <path class="toile-hatch" d="M2.3,-0.45 L3.1,-1.9 M3.8,-0.6 L4.7,-2.25 M5.3,-0.68 L6.2,-2.2 M6.8,-0.66 L7.6,-1.75 M8.2,-0.5 L8.7,-1.05"/>
+          </g>
+          <!-- Peony: bowl of front petals with a ruffled centre, ~15 wide -->
+          <g id="toile-peony">
+            <path class="toile-line" d="M-5.8,-0.2 C-6.7,-3.4 -4.4,-6 -1.6,-5.5"/>
+            <path class="toile-line" d="M5.8,-0.2 C6.7,-3.4 4.4,-6 1.6,-5.5"/>
+            <path class="toile-line" d="M-3.5,-1.2 C-3.8,-4 -1.7,-6.6 0,-5.5 C1.7,-6.6 3.8,-4 3.5,-1.2"/>
+            <path class="toile-line" d="M-2.1,-2 C-1.5,-3.3 -0.2,-3.6 0.4,-2.6 C1,-3.4 2.1,-3.1 2.4,-2"/>
+            <path class="toile-hatch" d="M-4.9,-1.4 C-4.7,-2.8 -3.7,-4 -2.4,-4.4 M4.9,-1.4 C4.7,-2.8 3.7,-4 2.4,-4.4 M-1,-4.1 C-0.4,-4.7 0.4,-4.7 1,-4.2"/>
+            <path class="toile-line" d="M-7,0.2 C-7.8,3.6 -5.6,6.7 -2.3,7.3 C-3.4,4.7 -3.6,1.9 -2.6,-0.4 C-4.1,-1.5 -6,-1.2 -7,0.2Z"/>
+            <path class="toile-line" d="M7,0.2 C7.8,3.6 5.6,6.7 2.3,7.3 C3.4,4.7 3.6,1.9 2.6,-0.4 C4.1,-1.5 6,-1.2 7,0.2Z"/>
+            <path class="toile-line" d="M-2.7,-0.3 C-3.4,2.6 -2.6,5.8 0,7.5 C2.6,5.8 3.4,2.6 2.7,-0.3 C1.7,-1.3 0.6,-0.6 0,0.3 C-0.6,-0.6 -1.7,-1.3 -2.7,-0.3Z"/>
+            <path class="toile-hatch" d="M-5.9,4.6 C-6.4,3.2 -6.4,1.8 -6,0.6 M-4.6,5.9 C-5.1,4.2 -5.2,2.4 -4.8,0.6 M-1.2,6.2 C-1.7,4.5 -1.8,2.6 -1.4,0.8 M1.2,6.2 C1.7,4.5 1.8,2.6 1.4,0.8 M4.6,5.9 C5.1,4.2 5.2,2.4 4.8,0.6 M5.9,4.6 C6.4,3.2 6.4,1.8 6,0.6"/>
+            <path class="toile-line" d="M-1.6,7.3 C-3,8.9 -5.2,9.1 -6.8,8.2 C-5.2,7.5 -3.2,7.2 -1.6,7.3Z M1.6,7.3 C3,8.9 5.2,9.1 6.8,8.2 C5.2,7.5 3.2,7.2 1.6,7.3Z"/>
+          </g>
+          <!-- Bud on a short stalk, ~4 wide -->
+          <g id="toile-bud">
+            <path class="toile-line" d="M0,2.2 C-1.7,1.1 -1.9,-1.7 0,-3.2 C1.9,-1.7 1.7,1.1 0,2.2Z"/>
+            <path class="toile-hatch" d="M0,-3 C-0.3,-1.6 -0.3,0 0,1.6 M-1,-1 C-0.8,-0.2 -0.6,0.8 -0.3,1.5"/>
+            <path class="toile-line" d="M0,2.2 C-1.3,2 -2.1,1 -2.2,-0.2 M0,2.2 C1.3,2 2.1,1 2.2,-0.2"/>
+          </g>
+          <!-- Five-petal blossom, radius ~3.2 -->
+          <g id="toile-blossom">
+            <g id="toile-petal">
+              <path class="toile-line" d="M0,-0.7 C-1.3,-1.4 -1.5,-3 0,-3.6 C1.5,-3 1.3,-1.4 0,-0.7Z"/>
+              <path class="toile-hatch" d="M0,-1.1 L0,-2.8"/>
+            </g>
+            <use href="#toile-petal" transform="rotate(72)"/>
+            <use href="#toile-petal" transform="rotate(144)"/>
+            <use href="#toile-petal" transform="rotate(216)"/>
+            <use href="#toile-petal" transform="rotate(288)"/>
+            <circle class="toile-line" r="0.6"/>
+          </g>
+          <!-- Swallow in flight, facing right, ~11 wide -->
+          <g id="toile-bird">
+            <path class="toile-line" d="M-3.2,0.5 C-1.6,-0.5 1.4,-0.9 3,-0.4 C3.7,-0.2 4.1,0.15 4.3,0.45 C3.2,1 0.9,1.3 -1.2,1.1 C-2.1,1 -2.7,0.8 -3.2,0.5Z"/>
+            <path class="toile-line" d="M4.3,0.45 L5.2,0.35"/>
+            <circle class="toile-dot" cx="3.3" cy="0" r="0.22"/>
+            <path class="toile-line" d="M-3.2,0.5 L-6.2,-0.5 M-3.2,0.55 L-6,1.7"/>
+            <path class="toile-line" d="M0.7,-0.5 C-0.5,-2.7 -3.3,-4.2 -6.6,-4.8 C-4.6,-3.1 -2.8,-1.6 -1.2,-0.15"/>
+            <path class="toile-hatch" d="M-1,-1.3 L-2.5,-1.8 M-1.9,-2.3 L-3.6,-2.9 M-3,-3.2 L-4.8,-3.8"/>
+            <path class="toile-line" d="M0.4,1 C-0.7,2.5 -2.6,3.5 -4.8,3.9 C-3.3,2.7 -2.1,1.8 -1.3,1.08"/>
+            <path class="toile-hatch" d="M-1.6,1.6 L-2.4,2.6 M-2.6,2 L-3.5,3"/>
+          </g>
+
+          <!-- One cell of the repeat (60 x 52): a peony spray, a blossom sprig and a swallow -->
+          <g id="toile-cell">
+            <!-- main spray -->
+            <path class="toile-line" d="M5,46 C8,38 10,30 15,24 C17,21.5 18.5,20.5 20,19.5"/>
+            <path class="toile-line" d="M11.2,32 C14,31 17.5,31.5 20,33.5"/>
+            <use href="#toile-peony" transform="translate(22,14) rotate(-14)"/>
+            <use href="#toile-leaf" transform="translate(9.6,35.2) rotate(-150) scale(0.9)"/>
+            <use href="#toile-leaf" transform="translate(12.2,29) rotate(-8) scale(0.85)"/>
+            <use href="#toile-leaf" transform="translate(7,41) rotate(18) scale(0.8)"/>
+            <use href="#toile-leaf" transform="translate(15.5,24) rotate(-128) scale(0.75)"/>
+            <use href="#toile-bud" transform="translate(21.5,31.5) rotate(62) scale(0.95)"/>
+            <!-- blossom sprig -->
+            <path class="toile-line" d="M38,46 C40,42 43,39.5 47,38"/>
+            <use href="#toile-blossom" transform="translate(48.5,37.2) rotate(10)"/>
+            <use href="#toile-leaf" transform="translate(40.6,41.6) rotate(-112) scale(0.6)"/>
+            <use href="#toile-leaf" transform="translate(42.8,40.2) rotate(20) scale(0.62)"/>
+            <circle class="toile-dot" cx="36.6" cy="38.8" r="0.4"/><circle class="toile-dot" cx="35.2" cy="40.2" r="0.32"/><circle class="toile-dot" cx="37.6" cy="40.8" r="0.3"/>
+            <!-- swallow -->
+            <use href="#toile-bird" transform="translate(45,14) rotate(-12) scale(0.95)"/>
+            <!-- tiny filler sprigs -->
+            <path class="toile-line" d="M26,44 C27.6,42.2 29.4,41.4 31.4,41.2"/>
+            <use href="#toile-leaf" transform="translate(27.4,42.6) rotate(-95) scale(0.42)"/>
+            <use href="#toile-leaf" transform="translate(29.2,41.6) rotate(8) scale(0.44)"/>
+            <use href="#toile-bud" transform="translate(32.2,40.8) rotate(80) scale(0.55)"/>
+            <circle class="toile-dot" cx="56" cy="44" r="0.38"/><circle class="toile-dot" cx="57.2" cy="45.4" r="0.3"/>
+            <circle class="toile-dot" cx="3" cy="8" r="0.35"/><circle class="toile-dot" cx="4.4" cy="9.2" r="0.28"/>
+            <path class="toile-line" d="M53,26 C54.5,24 56,23.2 57.6,23"/>
+            <use href="#toile-leaf" transform="translate(54.2,24.6) rotate(-80) scale(0.38)"/>
+            <use href="#toile-leaf" transform="translate(55.6,23.6) rotate(10) scale(0.4)"/>
+            <path class="toile-line" d="M30,7 C31,5.2 32.6,4.2 34.2,4"/>
+            <use href="#toile-leaf" transform="translate(31.2,5.6) rotate(-100) scale(0.36)"/>
+            <use href="#toile-leaf" transform="translate(32.6,4.4) rotate(-5) scale(0.38)"/>
+            <circle class="toile-dot" cx="29" cy="27" r="0.35"/><circle class="toile-dot" cx="30.2" cy="28.4" r="0.28"/>
+          </g>
+          <g id="toile-tile">
+            <rect class="env-liner-bg" width="120" height="52"/>
+            <use href="#toile-cell"/>
+            <!-- half-drop: a mirrored copy, dropped by half a tile and drawn twice so it wraps -->
+            <use href="#toile-cell" transform="translate(120,26) scale(-1,1)"/>
+            <use href="#toile-cell" transform="translate(120,-26) scale(-1,1)"/>
+          </g>
+          <!-- x/y place a peony in the middle of the flap's tongue when it's open -->
+          <pattern id="env-liner" x="53" y="-11" width="120" height="52" patternUnits="userSpaceOnUse">
+            <use href="#toile-tile"/>
+          </pattern>
+          <!-- The flap's inside face is seen through a 180° flip, so it gets a mirrored copy:
+               that reads upright once open and continues the liner across the fold. -->
+          <pattern id="env-liner-flap" x="53" y="-11" width="120" height="52" patternUnits="userSpaceOnUse" patternTransform="scale(1,-1)">
+            <use href="#toile-tile"/>
+          </pattern>
+
+          <!-- Wax seal (viewBox 100 x 100), lit from the top left -->
+          <radialGradient id="seal-g" cx="0.38" cy="0.32" r="0.75">
+            <stop offset="0" class="seal-stop-light"/>
+            <stop offset="0.55" class="seal-stop-mid"/>
+            <stop offset="1" class="seal-stop-dark"/>
+          </radialGradient>
+          <!-- Rounded lip of the wax: catches the light top left, falls into shadow bottom right -->
+          <linearGradient id="seal-lip-g" x1="0.15" y1="0.1" x2="0.85" y2="0.9">
+            <stop offset="0" class="seal-stop-glint"/>
+            <stop offset="0.45" class="seal-stop-clear"/>
+            <stop offset="1" class="seal-stop-shadow"/>
+          </linearGradient>
+          <!-- Wall of the pressed well: the reverse, shadowed top left and lit bottom right -->
+          <linearGradient id="seal-wall-g" x1="0.15" y1="0.1" x2="0.85" y2="0.9">
+            <stop offset="0" class="seal-stop-shadow"/>
+            <stop offset="0.5" class="seal-stop-clear"/>
+            <stop offset="1" class="seal-stop-glint"/>
+          </linearGradient>
+          <path id="seal-blob" d="M50 4 C62 3 71 8 79 13 C88 19 95 28 96 40 C98 49 94 57 96 66 C97 76 90 83 82 88 C74 94 64 97 54 95 C45 98 36 96 28 91 C19 87 11 80 7 71 C2 62 6 53 4 44 C3 33 9 24 17 16 C26 8 37 5 50 4 Z"/>
+          <clipPath id="seal-blob-clip"><use href="#seal-blob"/></clipPath>
+          <clipPath id="seal-well-clip"><circle cx="50" cy="50" r="31"/></clipPath>
+          <!-- Raised scalloped frame pressed by the stamp, echoing the flap -->
+          <path id="seal-frame" d="M50,24.5 A6.2,6.2 0 0 1 59.76,26.44 A6.2,6.2 0 0 1 68.03,31.97 A6.2,6.2 0 0 1 73.56,40.24 A6.2,6.2 0 0 1 75.5,50 A6.2,6.2 0 0 1 73.56,59.76 A6.2,6.2 0 0 1 68.03,68.03 A6.2,6.2 0 0 1 59.76,73.56 A6.2,6.2 0 0 1 50,75.5 A6.2,6.2 0 0 1 40.24,73.56 A6.2,6.2 0 0 1 31.97,68.03 A6.2,6.2 0 0 1 26.44,59.76 A6.2,6.2 0 0 1 24.5,50 A6.2,6.2 0 0 1 26.44,40.24 A6.2,6.2 0 0 1 31.97,31.97 A6.2,6.2 0 0 1 40.24,26.44 A6.2,6.2 0 0 1 50,24.5Z"/>
+          <filter id="seal-soften" x="-10%" y="-10%" width="120%" height="120%">
+            <feGaussianBlur stdDeviation="0.35"/>
+          </filter>
+        </defs>
+      </svg>
+
+      <!-- Inside of the envelope, seen behind the card once the flap opens -->
+      <svg class="envelope__back" viewBox="0 0 150 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <g filter="url(#env-paper)">
+          <rect width="150" height="100" fill="url(#env-g-inside)"/>
+          <rect x="5" y="4" width="140" height="96" fill="url(#env-liner)"/>
+          <rect x="5" y="4" width="140" height="96" fill="url(#env-g-inside)" opacity="0.35"/>
+        </g>
+      </svg>
 
       <article class="card">
         <div class="card__photo">
@@ -76,17 +259,55 @@
         </div>
       </article>
 
-      <div class="envelope__pocket" aria-hidden="true"></div>
+      <!-- Front of the envelope: side folds, with the bottom fold lying over them.
+           The top is cut away in a V so the card can rise out once the flap is open. -->
+      <svg class="envelope__pocket" viewBox="0 0 150 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <g filter="url(#env-paper)">
+          <path d="M0,0 L71,43 Q75,46 71,49 L0,100 Z" fill="url(#env-g-side-l)"/>
+          <path d="M150,0 L79,43 Q75,46 79,49 L150,100 Z" fill="url(#env-g-side-r)"/>
+          <path d="M0,100 V98 Q38,66 70,48.5 Q75,45.8 80,48.5 Q112,66 150,98 V100 Z"
+                fill="url(#env-g-bottom)" filter="url(#env-fold-shadow)"/>
+        </g>
+      </svg>
 
+      <!-- Flap: outside face while closed; at the halfway point of the swing it
+           switches to the inside face, where the liner sits inside a margin of paper. -->
       <div class="envelope__flap" aria-hidden="true">
-        <svg viewBox="0 0 100 60" preserveAspectRatio="none">
-          <path d="M0,0 H100 V1.5 C86,22 66,46 54,54 Q50,57.5 46,54 C34,46 14,22 0,1.5 Z"/>
+        <svg viewBox="0 0 150 64" preserveAspectRatio="none" focusable="false">
+          <g class="envelope__flap-outside" filter="url(#env-paper)">
+            <use href="#env-flap-shape" fill="url(#env-g-flap)"/>
+            <use href="#env-flap-edge" class="env-flap-rim" clip-path="url(#env-flap-clip)"/>
+          </g>
+          <g class="envelope__flap-inside" filter="url(#env-paper)">
+            <use href="#env-flap-shape" fill="url(#env-liner-flap)"/>
+            <g clip-path="url(#env-flap-clip)">
+              <use href="#env-flap-edge" class="env-liner-edge"/>
+              <use href="#env-flap-edge" class="env-liner-margin"/>
+            </g>
+          </g>
         </svg>
       </div>
 
+      <!-- Wax seal across the tip of the flap, half on the flap and half on the envelope
+           front, so it holds the flap shut. A rounded body, a pressed well with a raised
+           scalloped frame and the embossed monogram (from SHARED.monogram in js/i18n.js).
+           Each raised element is drawn three times: shadow (offset down-right), highlight
+           (up-left), then the face. -->
       <button class="seal" id="seal" type="button" aria-expanded="false"
               data-i18n-aria="openLabel" aria-label="Åbn invitationen">
-        <span data-i18n="open" aria-hidden="true">Åbn</span>
+        <svg class="seal__wax" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+          <use href="#seal-blob" fill="url(#seal-g)"/>
+          <use href="#seal-blob" class="seal__lip" fill="none" stroke="url(#seal-lip-g)" clip-path="url(#seal-blob-clip)"/>
+          <ellipse class="seal__shine" cx="33" cy="22" rx="13" ry="5.5" transform="rotate(-32 33 22)" filter="url(#seal-soften)"/>
+          <circle class="seal__well" cx="50" cy="50" r="31"/>
+          <circle class="seal__wall" cx="50" cy="50" r="31" fill="none" stroke="url(#seal-wall-g)" clip-path="url(#seal-well-clip)"/>
+          <use href="#seal-frame" class="seal__frame seal__frame--shadow" x="0.55" y="0.7" filter="url(#seal-soften)"/>
+          <use href="#seal-frame" class="seal__frame seal__frame--light" x="-0.45" y="-0.55"/>
+          <use href="#seal-frame" class="seal__frame"/>
+          <text class="seal__mono seal__mono--shadow" x="50.55" y="50.7" filter="url(#seal-soften)" data-i18n="monogram">E&amp;F</text>
+          <text class="seal__mono seal__mono--light" x="49.55" y="49.45" data-i18n="monogram">E&amp;F</text>
+          <text class="seal__mono" x="50" y="50" data-i18n="monogram">E&amp;F</text>
+        </svg>
       </button>
     </div>
 

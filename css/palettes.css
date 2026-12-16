@@ -19,6 +19,26 @@
  *   --metal       secondary metallic accent
  */
 
+/* The printed invitation: cornflower-blue ink and line art on white card (the default).
+   --accent and --line are sampled from the print; the text colours are deeper shades of
+   the same blue so body text stays readable on screen. */
+[data-palette="invitation"] {
+  --bg: #F7F9FC;
+  --paper: #FFFFFF;
+  --env: #B8C9E1;
+  --env-shade: #AABCD8;
+  --env-flap: #C0D0E6;
+  --ink: #3A5275;
+  --ink-soft: #5B7397;
+  --accent: #7C9FC8;
+  --accent-deep: #4A6EA3;
+  --accent-soft: #E3EBF6;
+  --seal: #F2E2CC;
+  --seal-deep: #CDB491;
+  --line: #A6BCD8;
+  --metal: #B4BFCD;
+}
+
 [data-palette="sage"] {
   --bg: #F4F1EA;
   --paper: #FBF9F4;

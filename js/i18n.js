@@ -14,6 +14,7 @@ const STORAGE_KEY = "wedding-language";
 // Same in every language.
 const SHARED = Object.freeze({
   names: "Emma & Frederik",
+  monogram: "E&F",             // pressed into the wax seal; keep it short
   dateNumeric: "17.04.2027",
 });
 
@@ -23,7 +24,6 @@ const STRINGS = Object.freeze({
     skip: "Spring til indhold",
     languageLabel: "Vælg sprog",
 
-    open: "Åbn",
     openLabel: "Åbn invitationen",
     hint: "Tryk på seglet for at åbne",
     cardEyebrow: "Vi skal giftes",
@@ -78,7 +78,6 @@ const STRINGS = Object.freeze({
     skip: "Skip to content",
     languageLabel: "Choose language",
 
-    open: "Open",
     openLabel: "Open the invitation",
     hint: "Tap the seal to open",
     cardEyebrow: "We're getting married",

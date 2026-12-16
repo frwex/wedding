@@ -11,6 +11,7 @@ const { readStorage, writeStorage } = W.storage;
 const STORAGE_KEY = "wedding-palette-preview";
 
 const PALETTES = Object.freeze([
+  Object.freeze({ id: "invitation", name: "Invitationen" }),
   Object.freeze({ id: "sage", name: "Salviegrøn" }),
   Object.freeze({ id: "rose", name: "Støvet rosa" }),
   Object.freeze({ id: "blue", name: "Støvet blå" }),

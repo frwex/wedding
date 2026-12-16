@@ -3,17 +3,24 @@
  * everything below runs as one continuous, overlapping sequence (transitions, not
  * keyframes, so nothing jumps):
  *
- *   0 ms     seal dissolves                       (--t-seal)
- *   0 ms     flap swings open                     (--t-flap)
+ *   0 ms     flap swings open, and the seal stuck to it lifts away with it   (--t-flap)
  *   250 ms   card glides up out of the pocket    (--t-card)
  *   750 ms   envelope fades away under the card   (--t-fade)
  *   ≈1.5 s   js/envelope.js starts the scroll to the content
  *
  * Layers (z-index): back 0 · flap-when-open 1 · card 2 · pocket 3 · flap 4 · seal 6
+ * The paper grain, gradients, scalloped flap outline, toile liner and seal paint are SVG
+ * defs in index.html (.envelope__defs); their colours are the --env-* / --liner-* /
+ * --seal-* variables below.
  * Sizes inside the envelope use cqi (1% of the envelope width) so everything scales together.
  */
 
+/* The envelope stays centred, but always with room above it for the flap once it has
+   swung open (the flap is 64% of the envelope's height; the envelope is 3:2). On short
+   screens this pushes the envelope down instead of cutting off the top of the flap. */
 .landing {
+  --envelope-w: min(88vw, 34rem, 95svh);
+  --flap-room: max(7rem, var(--envelope-w) / 1.5 * 0.64 + 1rem);
   position: relative;
   display: grid;
   place-items: center;
@@ -21,7 +28,7 @@
   gap: 2rem;
   min-height: 100vh;
   min-height: 100svh;
-  padding: 7rem 1rem 3rem;
+  padding: var(--flap-room) 1rem;
   overflow: hidden;
 }
 
@@ -35,38 +42,108 @@
   --t-fade: 600ms;
   --d-fade: 750ms;
   position: relative;
-  width: min(88vw, 34rem, 95svh);
+  width: var(--envelope-w);
   aspect-ratio: 3 / 2;
   container-type: inline-size;
   perspective: 1400px;
 }
 
-.envelope__back {
+.envelope__defs {
   position: absolute;
-  inset: 0;
-  z-index: 0;
-  border-radius: 0.6cqi;
-  background: color-mix(in srgb, var(--env-shade) 88%, var(--ink));
-  box-shadow: 0 2.5cqi 6cqi rgb(0 0 0 / 0.14);
+  width: 0;
+  height: 0;
+  overflow: hidden;
 }
 
+/* Shading colours, all derived from the palette so every scheme gets them */
+.envelope {
+  --env-light: color-mix(in srgb, var(--env), white 22%);
+  --env-dark: color-mix(in srgb, var(--env), var(--ink) 7%);
+  --env-shade-light: color-mix(in srgb, var(--env-shade), white 8%);
+  --env-shade-dark: color-mix(in srgb, var(--env-shade), var(--ink) 9%);
+  --env-flap-light: color-mix(in srgb, var(--env-flap), white 30%);
+  --env-flap-dark: color-mix(in srgb, var(--env-flap), var(--env-shade) 35%);
+  --env-inside: color-mix(in srgb, var(--env-shade), var(--paper) 30%);
+  --env-inside-dark: color-mix(in srgb, var(--env-shade), var(--ink) 18%);
+  --liner-bg: color-mix(in srgb, var(--accent-soft), var(--paper) 55%);
+  --liner-ink: color-mix(in srgb, var(--accent), var(--line) 40%);
+
+  /* Wax: highlight and shadow tones for the relief */
+  --seal-light: color-mix(in srgb, var(--seal), white 60%);
+  --seal-face: color-mix(in srgb, var(--seal), white 10%);
+  --seal-well: color-mix(in srgb, var(--seal), var(--seal-deep) 22%);
+  --seal-shadow: color-mix(in srgb, var(--seal-deep), black 35%);
+}
+
+.env-stop-front-light { stop-color: var(--env-light); }
+.env-stop-front-dark { stop-color: var(--env-dark); }
+.env-stop-shade-light { stop-color: var(--env-shade-light); }
+.env-stop-shade-dark { stop-color: var(--env-shade-dark); }
+.env-stop-flap-light { stop-color: var(--env-flap-light); }
+.env-stop-flap-dark { stop-color: var(--env-flap-dark); }
+.env-stop-inside-light { stop-color: var(--env-inside); }
+.env-stop-inside-dark { stop-color: var(--env-inside-dark); }
+.env-liner-bg { fill: var(--liner-bg); }
+
+/* Toile line art on the liner (sizes are in the envelope's 150-wide viewBox units) */
+.toile-line,
+.toile-hatch {
+  fill: none;
+  stroke: var(--liner-ink);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.toile-line { stroke-width: 0.34; }
+.toile-hatch { stroke-width: 0.2; }
+.toile-dot { fill: var(--liner-ink); }
+
+/* The cut edge of the flap catches the light (only the inner half of the stroke shows) */
+.env-flap-rim {
+  fill: none;
+  stroke: white;
+  stroke-opacity: 0.4;
+  stroke-width: 0.6;
+}
+
+/* Inside of the flap: the liner fills the shape and this stroke paints the margin of
+   bare paper around it (half the stroke width, as the outer half is clipped away).
+   The slightly wider, darker stroke underneath leaves a fine line at the liner's edge. */
+.env-liner-margin,
+.env-liner-edge {
+  fill: none;
+  stroke-linejoin: round;
+}
+
+.env-liner-margin {
+  stroke: var(--env-inside);
+  stroke-width: 7;
+}
+
+.env-liner-edge {
+  stroke: var(--env-inside-dark);
+  stroke-opacity: 0.45;
+  stroke-width: 7.5;
+}
+
+.envelope__back,
 .envelope__pocket {
   position: absolute;
   inset: 0;
-  z-index: 3;
-  border-radius: 0 0 0.6cqi 0.6cqi;
-  background: var(--env-shade);
-  clip-path: polygon(0 0, 50% 52%, 100% 0, 100% 100%, 0 100%);
+  display: block;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
 }
 
-/* bottom fold, lighter than the side folds */
-.envelope__pocket::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: var(--env);
-  clip-path: polygon(0 100%, 50% 46%, 100% 100%);
+.envelope__back {
+  z-index: 0;
+  border-radius: 0.6cqi;
+  filter: drop-shadow(0 0.3cqi 0.4cqi rgb(0 0 0 / 0.1)) drop-shadow(0 3cqi 4cqi rgb(0 0 0 / 0.14));
+}
+
+.envelope__pocket {
+  z-index: 3;
 }
 
 .envelope__flap {
@@ -75,20 +152,21 @@
   left: 0;
   z-index: 4;
   width: 100%;
-  height: 60%;
+  height: 64%;
   transform-origin: 50% 0;
   pointer-events: none;
 }
 
 .envelope__flap svg {
+  display: block;
   width: 100%;
   height: 100%;
   overflow: visible;
-  filter: drop-shadow(0 0.4cqi 0.5cqi rgb(0 0 0 / 0.12));
+  filter: drop-shadow(0 0.3cqi 0.3cqi rgb(0 0 0 / 0.1)) drop-shadow(0 1cqi 1.2cqi rgb(0 0 0 / 0.1));
 }
 
-.envelope__flap path {
-  fill: var(--env-flap);
+.envelope__flap-inside {
+  opacity: 0;
 }
 
 /* Invitation card */
@@ -169,69 +247,115 @@
   color: var(--accent);
 }
 
-/* Wax seal */
+/* Wax seal across the tip of the flap, like on a real letter: centred at (75, 58.5) in the
+   envelope's 150 x 100 viewBox, just above the flap's tip at y 63, so it sits half on the
+   flap and half on the envelope front and holds the flap shut. */
 
 .seal {
+  --seal-size: 17cqi;
+  --seal-top: calc(100cqi / 150 * 58.5);
   position: absolute;
-  top: 56%;
+  top: var(--seal-top);
   left: 50%;
   z-index: 6;
-  display: grid;
-  place-items: center;
-  width: 16cqi;
+  display: block;
+  width: var(--seal-size);
   aspect-ratio: 1;
   padding: 0;
   border: 0;
-  border-radius: 48% 52% 50% 50% / 52% 48% 52% 48%;
-  background: radial-gradient(
-    circle at 35% 30%,
-    color-mix(in srgb, var(--seal) 65%, white) 0%,
-    var(--seal) 45%,
-    var(--seal-deep) 100%
-  );
-  box-shadow:
-    0 0.6cqi 1.2cqi rgb(0 0 0 / 0.25),
-    inset 0 0 0 0.8cqi color-mix(in srgb, var(--seal-deep) 50%, transparent);
-  color: var(--paper);
-  font-family: var(--font-script);
-  font-size: 5.4cqi;
-  line-height: 1;
+  border-radius: 50%;
+  background: none;
   cursor: pointer;
   translate: -50% -50%;
-  transition:
-    opacity var(--t-seal) ease,
-    scale var(--t-seal) var(--ease-out),
-    filter var(--t-seal) ease;
-  animation: seal-breathe 3.2s ease-in-out infinite;
+  /* The seal is stuck to the flap, so it hinges on the envelope's top edge, as the flap does */
+  transform-origin: 50% calc(var(--seal-size) / 2 - var(--seal-top));
 }
 
-.seal::after {
-  content: "";
-  position: absolute;
-  inset: 16%;
-  border: 1px dashed color-mix(in srgb, var(--paper) 55%, transparent);
-  border-radius: 50%;
+.seal__wax {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 0.25cqi 0.2cqi rgb(0 0 0 / 0.3)) drop-shadow(0 0.8cqi 1cqi rgb(0 0 0 / 0.18));
+  transition: scale var(--t-seal) var(--ease-out);
 }
 
-/* `scale` is a separate property from the breathing animation's `transform`,
-   so hover and press layer on top of it without any jump. */
-.seal:hover {
+.seal-stop-light { stop-color: color-mix(in srgb, var(--seal), white 38%); }
+.seal-stop-mid { stop-color: var(--seal); }
+.seal-stop-dark { stop-color: var(--seal-deep); }
+.seal-stop-glint { stop-color: var(--seal-light); stop-opacity: 0.9; }
+.seal-stop-clear { stop-color: var(--seal); stop-opacity: 0; }
+.seal-stop-shadow { stop-color: var(--seal-shadow); stop-opacity: 0.55; }
+
+/* The url() paints (gradients, clips, the soften filter) are attributes in index.html:
+   fragment urls in an external stylesheet don't resolve the same way in every browser. */
+.seal__lip {
+  stroke-width: 5;
+}
+
+.seal__shine {
+  fill: white;
+  opacity: 0.22;
+}
+
+.seal__well {
+  fill: var(--seal-well);
+}
+
+.seal__wall {
+  stroke-width: 3.2;
+}
+
+.seal__frame {
+  fill: none;
+  stroke: var(--seal-face);
+  stroke-width: 1.5;
+}
+
+.seal__frame--light {
+  stroke: var(--seal-light);
+}
+
+.seal__frame--shadow {
+  stroke: var(--seal-shadow);
+  opacity: 0.5;
+}
+
+.seal__mono {
+  fill: var(--seal-face);
+  font-family: var(--font-script);
+  font-size: 24px;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.seal__mono--light {
+  fill: var(--seal-light);
+}
+
+.seal__mono--shadow {
+  fill: var(--seal-shadow);
+  opacity: 0.5;
+}
+
+/* Hover and press scale the wax itself, around its own centre: the button's
+   transform-origin is up on the flap's hinge, for the opening swing. */
+.seal:hover .seal__wax {
   scale: 1.05;
 }
 
-.seal:active {
+.seal:active .seal__wax {
   scale: 0.96;
 }
 
-@keyframes seal-breathe {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.035); }
-}
-
+/* Widely spaced capitals, like the lines on the printed invitation */
 .landing__hint {
   color: var(--ink-soft);
-  font-style: italic;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
   text-align: center;
+  text-transform: uppercase;
   transition: opacity 0.3s ease;
 }
 
@@ -241,11 +365,19 @@
 
 /* ---- Open sequence ---- */
 
+/* The seal lifts off the envelope front with the flap. Like the flap's outside face, it
+   turns away from view at the halfway point of the swing. */
 .envelope.is-open .seal {
+  transform: rotateX(180deg);
   opacity: 0;
-  scale: 1.25;
-  filter: blur(2px);
   pointer-events: none;
+  transition:
+    transform var(--t-flap) var(--ease-in-out),
+    opacity 0s linear calc(var(--t-flap) / 2);
+}
+
+.envelope.is-open .seal__wax {
+  scale: 1;
 }
 
 .envelope.is-open .envelope__flap {
@@ -256,6 +388,16 @@
     transform var(--t-flap) var(--ease-in-out),
     z-index 0s linear calc(var(--t-flap) / 2),
     opacity var(--t-fade) ease var(--d-fade);
+}
+
+.envelope.is-open .envelope__flap-outside {
+  opacity: 0;
+  transition: opacity 0s linear calc(var(--t-flap) / 2);
+}
+
+.envelope.is-open .envelope__flap-inside {
+  opacity: 1;
+  transition: opacity 0s linear calc(var(--t-flap) / 2);
 }
 
 .envelope.is-open .card {
@@ -282,11 +424,7 @@
 /* ---- Final state without motion: reduced-motion users, and when JS is off ---- */
 
 @media (prefers-reduced-motion: reduce) {
-  .seal {
-    animation: none;
-  }
-
-  .envelope.is-open :is(.seal, .envelope__flap, .card, .envelope__back, .envelope__pocket) {
+  .envelope.is-open :is(.seal, .envelope__flap, .envelope__flap-outside, .envelope__flap-inside, .card, .envelope__back, .envelope__pocket) {
     transition: none;
   }
 }
