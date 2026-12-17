@@ -9,18 +9,19 @@
  *   ≈1.5 s   js/envelope.js starts the scroll to the content
  *
  * Layers (z-index): back 0 · flap-when-open 1 · card 2 · pocket 3 · flap 4 · seal 6
- * The paper grain, gradients, scalloped flap outline, toile liner and seal paint are SVG
- * defs in index.html (.envelope__defs); their colours are the --env-* / --liner-* /
+ * The paper grain, gradients, flap outline, lace, toile liner and seal paint are SVG defs
+ * in index.html (.envelope__defs); their colours are the --env-* / --lace-* / --liner-* /
  * --seal-* variables below.
  * Sizes inside the envelope use cqi (1% of the envelope width) so everything scales together.
  */
 
 /* The envelope stays centred, but always with room above it for the flap once it has
-   swung open (the flap is 64% of the envelope's height; the envelope is 3:2). On short
-   screens this pushes the envelope down instead of cutting off the top of the flap. */
+   swung open: the flap is 64% of the envelope's height (the envelope is 3:2), and its lace
+   hangs past the tip by about 7% of the envelope's width. On short screens this pushes the
+   envelope down instead of cutting off the top of the flap. */
 .landing {
   --envelope-w: min(88vw, 34rem, 95svh);
-  --flap-room: max(7rem, var(--envelope-w) / 1.5 * 0.64 + 1rem);
+  --flap-room: max(7rem, var(--envelope-w) / 1.5 * 0.64 + var(--envelope-w) * 0.07 + 0.75rem);
   position: relative;
   display: grid;
   place-items: center;
@@ -57,16 +58,23 @@
 
 /* Shading colours, all derived from the palette so every scheme gets them */
 .envelope {
-  --env-light: color-mix(in srgb, var(--env), white 22%);
-  --env-dark: color-mix(in srgb, var(--env), var(--ink) 7%);
-  --env-shade-light: color-mix(in srgb, var(--env-shade), white 8%);
-  --env-shade-dark: color-mix(in srgb, var(--env-shade), var(--ink) 9%);
-  --env-flap-light: color-mix(in srgb, var(--env-flap), white 30%);
-  --env-flap-dark: color-mix(in srgb, var(--env-flap), var(--env-shade) 35%);
+  --env-light: color-mix(in srgb, var(--env), white 10%);
+  --env-dark: color-mix(in srgb, var(--env), var(--ink) 5%);
+  --env-shade-light: color-mix(in srgb, var(--env-shade), white 12%);
+  --env-shade-dark: color-mix(in srgb, var(--env-shade), var(--ink) 5%);
+  --env-flap-light: color-mix(in srgb, var(--env-flap), white 12%);
+  --env-flap-dark: color-mix(in srgb, var(--env-flap), var(--env-shade) 40%);
   --env-inside: color-mix(in srgb, var(--env-shade), var(--paper) 30%);
   --env-inside-dark: color-mix(in srgb, var(--env-shade), var(--ink) 18%);
   --liner-bg: color-mix(in srgb, var(--accent-soft), var(--paper) 55%);
   --liner-ink: color-mix(in srgb, var(--accent), var(--line) 40%);
+
+  /* Lace: tone on tone with the envelope, its raised threads lit from the top left */
+  --lace-thread: color-mix(in srgb, var(--env), white 42%);
+  --lace-cloth-tone: color-mix(in srgb, var(--env), white 14%);
+  --lace-net: color-mix(in srgb, var(--env), var(--ink) 18%);
+  --lace-light: color-mix(in srgb, var(--env), white 80%);
+  --lace-shadow: color-mix(in srgb, var(--env), var(--ink) 75%);
 
   /* Wax: highlight and shadow tones for the relief */
   --seal-light: color-mix(in srgb, var(--seal), white 60%);
@@ -98,12 +106,33 @@
 .toile-hatch { stroke-width: 0.2; }
 .toile-dot { fill: var(--liner-ink); }
 
-/* The cut edge of the flap catches the light (only the inner half of the stroke shows) */
-.env-flap-rim {
-  fill: none;
-  stroke: white;
-  stroke-opacity: 0.4;
-  stroke-width: 0.6;
+/* Lace along the flap's edge. The shadow, highlight and face layers are <use> copies of one
+   drawing: its threads are painted with `color`, and the denser petals and leaves with
+   --lace-cloth, which only the face layer sets (the others fall back to `color`). */
+.lace-net {
+  fill: var(--lace-net);
+  fill-opacity: 0.4;
+}
+
+.lace-cloth {
+  fill: var(--lace-cloth, currentColor);
+  stroke: currentColor;
+}
+
+.lace-layer {
+  --lace-cloth: var(--lace-cloth-tone);
+  color: var(--lace-thread);
+}
+
+.lace-layer--light {
+  --lace-cloth: initial;
+  color: var(--lace-light);
+}
+
+.lace-layer--shadow {
+  --lace-cloth: initial;
+  color: var(--lace-shadow);
+  opacity: 0.8;
 }
 
 /* Inside of the flap: the liner fills the shape and this stroke paints the margin of
@@ -247,20 +276,21 @@
   color: var(--accent);
 }
 
-/* Wax seal across the tip of the flap, like on a real letter: centred at (75, 58.5) in the
-   envelope's 150 x 100 viewBox, just above the flap's tip at y 63, so it sits half on the
-   flap and half on the envelope front and holds the flap shut. */
+/* Oval wax seal across the tip of the flap, like on a real letter: centred on the tip at
+   (75, 64) in the envelope's 150 x 100 viewBox, so it sits half on the flap and half on the
+   envelope front, holds the flap shut and covers the mitre where the lace meets. */
 
 .seal {
-  --seal-size: 17cqi;
-  --seal-top: calc(100cqi / 150 * 58.5);
+  --seal-w: 17.5cqi;
+  --seal-h: calc(var(--seal-w) * 1.25);
+  --seal-top: calc(100cqi / 150 * 64);
   position: absolute;
   top: var(--seal-top);
   left: 50%;
   z-index: 6;
   display: block;
-  width: var(--seal-size);
-  aspect-ratio: 1;
+  width: var(--seal-w);
+  height: var(--seal-h);
   padding: 0;
   border: 0;
   border-radius: 50%;
@@ -268,7 +298,7 @@
   cursor: pointer;
   translate: -50% -50%;
   /* The seal is stuck to the flap, so it hinges on the envelope's top edge, as the flap does */
-  transform-origin: 50% calc(var(--seal-size) / 2 - var(--seal-top));
+  transform-origin: 50% calc(var(--seal-h) / 2 - var(--seal-top));
 }
 
 .seal__wax {
@@ -324,7 +354,7 @@
 .seal__mono {
   fill: var(--seal-face);
   font-family: var(--font-script);
-  font-size: 24px;
+  font-size: 26px;
   text-anchor: middle;
   dominant-baseline: central;
 }

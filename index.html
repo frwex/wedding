@@ -97,13 +97,49 @@
             <stop offset="0.6" class="env-stop-inside-light"/>
           </linearGradient>
 
-          <!-- Scalloped flap (viewBox 150 x 64): a gentle sweep from each corner, a rounded
-               shoulder, a soft notch and a round tongue whose tip (75,63) runs in under the
-               seal. Built from tangent arcs so the edge is perfectly smooth. Both faces of the
-               flap, the liner and the paper-edge highlight all use these two paths. -->
-          <path id="env-flap-shape" d="M0,0 H150 L150,1.2 A110,110 0 0 0 122.58,29.66 A9,9 0 0 1 113.12,33.46 A20,20 0 0 0 88.9,50.64 A14,14 0 0 1 75,63 A14,14 0 0 1 61.1,50.64 A20,20 0 0 0 36.88,33.46 A9,9 0 0 1 27.42,29.66 A110,110 0 0 0 0,1.2 Z"/>
-          <path id="env-flap-edge" d="M150,1.2 A110,110 0 0 0 122.58,29.66 A9,9 0 0 1 113.12,33.46 A20,20 0 0 0 88.9,50.64 A14,14 0 0 1 75,63 A14,14 0 0 1 61.1,50.64 A20,20 0 0 0 36.88,33.46 A9,9 0 0 1 27.42,29.66 A110,110 0 0 0 0,1.2"/>
+          <!-- Flap (viewBox 150 x 64): a V with a rounded tip, its lowest point at (75,64) under
+               the seal. It's a little narrower than the envelope at the fold, so that the lace
+               along its edge runs exactly into the envelope's top corners. Both faces of the flap
+               and the liner's paper margin use these. -->
+          <path id="env-flap-shape" d="M8.434,0 L69.309,61.622 A8,8 0 0 0 80.691,61.622 L141.566,0 Z"/>
+          <path id="env-flap-edge" d="M141.566,0 L80.691,61.622 A8,8 0 0 1 69.309,61.622 L8.434,0"/>
           <clipPath id="env-flap-clip"><use href="#env-flap-shape"/></clipPath>
+
+          <!-- Lace trim along the flap's edge: one continuous strip down the left side, round the
+               tip and up the right side, 18 scallops in all. Its scalloped edge runs into the
+               envelope's top corners, and only its straight top band meets the fold. Threads take
+               currentColor and the denser "cloth" var(--lace-cloth), so one drawing serves the
+               shadow, highlight and face layers. A motif sits in each scallop, centred on the edge
+               at y = 0 and turned to follow it; a small blossom sits where scallops meet. -->
+          <g id="lace-motif">
+            <path class="lace-cloth" stroke-width="0.18" d="M-2.3,4.95 Q-3.463,4.404 -4.368,5.315 Q-3.206,5.861 -2.3,4.95Z"/>
+            <path class="lace-cloth" stroke-width="0.18" d="M2.3,4.95 Q3.206,5.861 4.368,5.315 Q3.463,4.404 2.3,4.95Z"/>
+            <circle class="lace-cloth" cx="0" cy="2.05" r="1.32" stroke-width="0.26"/><circle class="lace-cloth" cx="1.427" cy="3.086" r="1.32" stroke-width="0.26"/><circle class="lace-cloth" cx="0.882" cy="4.764" r="1.32" stroke-width="0.26"/><circle class="lace-cloth" cx="-0.882" cy="4.764" r="1.32" stroke-width="0.26"/><circle class="lace-cloth" cx="-1.427" cy="3.086" r="1.32" stroke-width="0.26"/>
+            <circle class="lace-cloth" cx="0.376" cy="3.032" r="0.58" stroke-width="0.2"/><circle class="lace-cloth" cx="0.609" cy="3.748" r="0.58" stroke-width="0.2"/><circle class="lace-cloth" cx="0" cy="4.19" r="0.58" stroke-width="0.2"/><circle class="lace-cloth" cx="-0.609" cy="3.748" r="0.58" stroke-width="0.2"/><circle class="lace-cloth" cx="-0.376" cy="3.032" r="0.58" stroke-width="0.2"/>
+            <circle class="lace-cloth" cx="0" cy="3.55" r="0.36" stroke-width="0.16"/>
+            <circle class="lace-cloth" cx="-1.5" cy="7.2" r="0.28" stroke-width="0.14"/>
+            <circle class="lace-cloth" cx="0" cy="7.5" r="0.28" stroke-width="0.14"/>
+            <circle class="lace-cloth" cx="1.5" cy="7.2" r="0.28" stroke-width="0.14"/>
+          </g>
+          <g id="lace-bloom"><circle class="lace-cloth" cx="0" cy="1.81" r="0.6" stroke-width="0.18"/><circle class="lace-cloth" cx="0.704" cy="2.321" r="0.6" stroke-width="0.18"/><circle class="lace-cloth" cx="0.435" cy="3.149" r="0.6" stroke-width="0.18"/><circle class="lace-cloth" cx="-0.435" cy="3.149" r="0.6" stroke-width="0.18"/><circle class="lace-cloth" cx="-0.704" cy="2.321" r="0.6" stroke-width="0.18"/><circle class="lace-cloth" cx="0" cy="2.55" r="0.3" stroke-width="0.14"/></g>
+          <g id="lace-threads">
+            <path fill="none" stroke="currentColor" stroke-width="0.4" d="M4.268,-4.217 L69.309,61.622 A8,8 0 0 0 80.691,61.622 L145.732,-4.217 M5.371,-5.306 L70.411,60.533 A6.45,6.45 0 0 0 79.589,60.533 L144.629,-5.306"/>
+            <path fill="none" stroke="currentColor" stroke-width="0.95" stroke-dasharray="0.5 0.4" d="M4.82,-4.761 L69.86,61.078 A7.225,7.225 0 0 0 80.14,61.078 L145.18,-4.761"/>
+            <path fill="none" stroke="currentColor" stroke-width="0.46" stroke-linecap="round" stroke-dasharray="0 0.7" d="M5.691,-5.622 L70.732,60.217 A6,6 0 0 0 79.268,60.217 L144.309,-5.622"/>
+            <path fill="none" stroke="currentColor" stroke-width="0.85" d="M0,0 A7.024,7.024 0 0 0 8.092,8.191 A7.024,7.024 0 0 0 16.184,16.383 A7.024,7.024 0 0 0 24.276,24.574 A7.024,7.024 0 0 0 32.368,32.765 A7.024,7.024 0 0 0 40.46,40.957 A7.024,7.024 0 0 0 48.552,49.148 A7.024,7.024 0 0 0 56.644,57.339 A7.024,7.024 0 0 0 64.736,65.531 A6.722,6.722 0 0 0 75,70 A6.722,6.722 0 0 0 85.264,65.531 A7.024,7.024 0 0 0 93.356,57.339 A7.024,7.024 0 0 0 101.448,49.148 A7.024,7.024 0 0 0 109.54,40.957 A7.024,7.024 0 0 0 117.632,32.765 A7.024,7.024 0 0 0 125.724,24.574 A7.024,7.024 0 0 0 133.816,16.383 A7.024,7.024 0 0 0 141.908,8.191 A7.024,7.024 0 0 0 150,0"/>
+            <path fill="none" stroke="currentColor" stroke-width="0.3" d="M4.24,-4.189 A6.074,6.074 0 0 0 12.332,4.002 A6.074,6.074 0 0 0 20.424,12.194 A6.074,6.074 0 0 0 28.516,20.385 A6.074,6.074 0 0 0 36.608,28.576 A6.074,6.074 0 0 0 44.7,36.768 A6.074,6.074 0 0 0 52.792,44.959 A6.074,6.074 0 0 0 60.884,53.15 A6.074,6.074 0 0 0 69.622,58.847 A5.772,5.772 0 0 0 75,59.878 A5.772,5.772 0 0 0 80.378,58.847 A6.074,6.074 0 0 0 89.116,53.15 A6.074,6.074 0 0 0 97.208,44.959 A6.074,6.074 0 0 0 105.3,36.768 A6.074,6.074 0 0 0 113.392,28.576 A6.074,6.074 0 0 0 121.484,20.385 A6.074,6.074 0 0 0 129.576,12.194 A6.074,6.074 0 0 0 137.668,4.002 A6.074,6.074 0 0 0 145.76,-4.189"/>
+            <path fill="none" stroke="currentColor" stroke-width="0.4" stroke-linecap="round" stroke-dasharray="0 0.943" d="M-0.713,1.082 A7.624,7.624 0 0 0 7.002,8.891 M7.379,9.273 A7.624,7.624 0 0 0 15.094,17.082 M15.471,17.464 A7.624,7.624 0 0 0 23.186,25.274 M23.563,25.656 A7.624,7.624 0 0 0 31.278,33.465 M31.655,33.847 A7.624,7.624 0 0 0 39.37,41.656 M39.747,42.038 A7.624,7.624 0 0 0 47.461,49.848 M47.839,50.23 A7.624,7.624 0 0 0 55.553,58.039 M55.931,58.421 A7.624,7.624 0 0 0 63.645,66.23 M86.355,66.23 A7.624,7.624 0 0 0 94.069,58.421 M94.447,58.039 A7.624,7.624 0 0 0 102.161,50.23 M102.539,49.848 A7.624,7.624 0 0 0 110.253,42.038 M110.63,41.656 A7.624,7.624 0 0 0 118.345,33.847 M118.722,33.465 A7.624,7.624 0 0 0 126.437,25.656 M126.814,25.274 A7.624,7.624 0 0 0 134.529,17.464 M134.906,17.082 A7.624,7.624 0 0 0 142.621,9.273 M142.998,8.891 A7.624,7.624 0 0 0 150.713,1.082"/>
+            <path fill="none" stroke="currentColor" stroke-width="0.4" stroke-linecap="round" stroke-dasharray="0 0.931" d="M64.435,66.748 A7.322,7.322 0 0 0 74.314,71.05"/>
+            <path fill="none" stroke="currentColor" stroke-width="0.4" stroke-linecap="round" stroke-dasharray="0 0.931" d="M75.686,71.05 A7.322,7.322 0 0 0 85.565,66.748"/>
+            <use href="#lace-motif" transform="translate(9.123 0.697) rotate(45.35)"/><use href="#lace-motif" transform="translate(16.406 8.07) rotate(45.35)"/><use href="#lace-motif" transform="translate(24.498 16.262) rotate(45.35)"/><use href="#lace-motif" transform="translate(32.59 24.453) rotate(45.35)"/><use href="#lace-motif" transform="translate(40.682 32.644) rotate(45.35)"/><use href="#lace-motif" transform="translate(48.774 40.836) rotate(45.35)"/><use href="#lace-motif" transform="translate(56.866 49.027) rotate(45.35)"/><use href="#lace-motif" transform="translate(64.958 57.218) rotate(45.35)"/><use href="#lace-motif" transform="translate(71.802 63.333) rotate(23.561)"/><use href="#lace-motif" transform="translate(78.198 63.333) rotate(-23.561)"/><use href="#lace-motif" transform="translate(85.042 57.218) rotate(-45.35)"/><use href="#lace-motif" transform="translate(93.134 49.027) rotate(-45.35)"/><use href="#lace-motif" transform="translate(101.226 40.836) rotate(-45.35)"/><use href="#lace-motif" transform="translate(109.318 32.644) rotate(-45.35)"/><use href="#lace-motif" transform="translate(117.41 24.453) rotate(-45.35)"/><use href="#lace-motif" transform="translate(125.502 16.262) rotate(-45.35)"/><use href="#lace-motif" transform="translate(133.594 8.07) rotate(-45.35)"/><use href="#lace-motif" transform="translate(140.877 0.697) rotate(-45.35)"/>
+            <use href="#lace-bloom" transform="translate(12.36 3.975) rotate(45.35)"/><use href="#lace-bloom" transform="translate(20.452 12.166) rotate(45.35)"/><use href="#lace-bloom" transform="translate(28.544 20.357) rotate(45.35)"/><use href="#lace-bloom" transform="translate(36.636 28.549) rotate(45.35)"/><use href="#lace-bloom" transform="translate(44.728 36.74) rotate(45.35)"/><use href="#lace-bloom" transform="translate(52.82 44.931) rotate(45.35)"/><use href="#lace-bloom" transform="translate(60.912 53.123) rotate(45.35)"/><use href="#lace-bloom" transform="translate(69.004 61.314) rotate(45.35)"/><use href="#lace-bloom" transform="translate(75 64) rotate(0)"/><use href="#lace-bloom" transform="translate(80.996 61.314) rotate(-45.35)"/><use href="#lace-bloom" transform="translate(89.088 53.123) rotate(-45.35)"/><use href="#lace-bloom" transform="translate(97.18 44.931) rotate(-45.35)"/><use href="#lace-bloom" transform="translate(105.272 36.74) rotate(-45.35)"/><use href="#lace-bloom" transform="translate(113.364 28.549) rotate(-45.35)"/><use href="#lace-bloom" transform="translate(121.456 20.357) rotate(-45.35)"/><use href="#lace-bloom" transform="translate(129.548 12.166) rotate(-45.35)"/><use href="#lace-bloom" transform="translate(137.64 3.975) rotate(-45.35)"/>
+          </g>
+          <path id="lace-ground" d="M4.268,-4.217 L69.309,61.622 A8,8 0 0 0 80.691,61.622 L145.732,-4.217 L150,0 A7.024,7.024 0 0 1 141.908,8.191 A7.024,7.024 0 0 1 133.816,16.383 A7.024,7.024 0 0 1 125.724,24.574 A7.024,7.024 0 0 1 117.632,32.765 A7.024,7.024 0 0 1 109.54,40.957 A7.024,7.024 0 0 1 101.448,49.148 A7.024,7.024 0 0 1 93.356,57.339 A7.024,7.024 0 0 1 85.264,65.531 A6.722,6.722 0 0 1 75,70 A6.722,6.722 0 0 1 64.736,65.531 A7.024,7.024 0 0 1 56.644,57.339 A7.024,7.024 0 0 1 48.552,49.148 A7.024,7.024 0 0 1 40.46,40.957 A7.024,7.024 0 0 1 32.368,32.765 A7.024,7.024 0 0 1 24.276,24.574 A7.024,7.024 0 0 1 16.184,16.383 A7.024,7.024 0 0 1 8.092,8.191 A7.024,7.024 0 0 1 0,0 Z"/>
+          <filter id="lace-soften" x="-5%" y="-5%" width="110%" height="110%">
+            <feGaussianBlur stdDeviation="0.2"/>
+          </filter>
+          <!-- The lace's ends run off the envelope at its top corners -->
+          <clipPath id="lace-clip-env"><rect width="150" height="100"/></clipPath>
 
           <!-- Envelope liner: a toile repeat in the spirit of the printed invitation (peonies,
                leaves, swallows), revealed when the flap opens. The lines take the palette's colours. -->
@@ -207,7 +243,7 @@
             <use href="#toile-tile"/>
           </pattern>
 
-          <!-- Wax seal (viewBox 100 x 100), lit from the top left -->
+          <!-- Wax seal (viewBox 100 x 125), lit from the top left -->
           <radialGradient id="seal-g" cx="0.38" cy="0.32" r="0.75">
             <stop offset="0" class="seal-stop-light"/>
             <stop offset="0.55" class="seal-stop-mid"/>
@@ -225,11 +261,13 @@
             <stop offset="0.5" class="seal-stop-clear"/>
             <stop offset="1" class="seal-stop-glint"/>
           </linearGradient>
-          <path id="seal-blob" d="M50 4 C62 3 71 8 79 13 C88 19 95 28 96 40 C98 49 94 57 96 66 C97 76 90 83 82 88 C74 94 64 97 54 95 C45 98 36 96 28 91 C19 87 11 80 7 71 C2 62 6 53 4 44 C3 33 9 24 17 16 C26 8 37 5 50 4 Z"/>
-          <clipPath id="seal-blob-clip"><use href="#seal-blob"/></clipPath>
-          <clipPath id="seal-well-clip"><circle cx="50" cy="50" r="31"/></clipPath>
-          <!-- Raised scalloped frame pressed by the stamp, echoing the flap -->
-          <path id="seal-frame" d="M50,24.5 A6.2,6.2 0 0 1 59.76,26.44 A6.2,6.2 0 0 1 68.03,31.97 A6.2,6.2 0 0 1 73.56,40.24 A6.2,6.2 0 0 1 75.5,50 A6.2,6.2 0 0 1 73.56,59.76 A6.2,6.2 0 0 1 68.03,68.03 A6.2,6.2 0 0 1 59.76,73.56 A6.2,6.2 0 0 1 50,75.5 A6.2,6.2 0 0 1 40.24,73.56 A6.2,6.2 0 0 1 31.97,68.03 A6.2,6.2 0 0 1 26.44,59.76 A6.2,6.2 0 0 1 24.5,50 A6.2,6.2 0 0 1 26.44,40.24 A6.2,6.2 0 0 1 31.97,31.97 A6.2,6.2 0 0 1 40.24,26.44 A6.2,6.2 0 0 1 50,24.5Z"/>
+          <!-- The seal's oval body, the pressed field inside its raised rim, and the stamp's
+               double scalloped frame (a cartouche) around the monogram -->
+          <ellipse id="seal-body" cx="50" cy="62.5" rx="48.5" ry="61"/>
+          <ellipse id="seal-field" cx="50" cy="62.5" rx="39" ry="51"/>
+          <clipPath id="seal-body-clip"><use href="#seal-body"/></clipPath>
+          <clipPath id="seal-field-clip"><use href="#seal-field"/></clipPath>
+          <path id="seal-frame" d="M50,15.2 A14.459,14.459 0 0 1 63.823,18.977 A14.459,14.459 0 0 1 74.578,28.549 A14.459,14.459 0 0 1 81.522,41.21 A14.459,14.459 0 0 1 84.885,55.27 A14.459,14.459 0 0 1 84.885,69.73 A14.459,14.459 0 0 1 81.522,83.79 A14.459,14.459 0 0 1 74.578,96.451 A14.459,14.459 0 0 1 63.823,106.023 A14.459,14.459 0 0 1 50,109.8 A14.459,14.459 0 0 1 36.177,106.023 A14.459,14.459 0 0 1 25.422,96.451 A14.459,14.459 0 0 1 18.478,83.79 A14.459,14.459 0 0 1 15.115,69.73 A14.459,14.459 0 0 1 15.115,55.27 A14.459,14.459 0 0 1 18.478,41.21 A14.459,14.459 0 0 1 25.422,28.549 A14.459,14.459 0 0 1 36.177,18.977 A14.459,14.459 0 0 1 50,15.2Z M50,17.9 A14.042,14.042 0 0 1 62.892,21.535 A14.042,14.042 0 0 1 72.814,30.641 A14.042,14.042 0 0 1 79.162,42.564 A14.042,14.042 0 0 1 82.223,55.736 A14.042,14.042 0 0 1 82.223,69.264 A14.042,14.042 0 0 1 79.162,82.436 A14.042,14.042 0 0 1 72.814,94.359 A14.042,14.042 0 0 1 62.892,103.465 A14.042,14.042 0 0 1 50,107.1 A14.042,14.042 0 0 1 37.108,103.465 A14.042,14.042 0 0 1 27.186,94.359 A14.042,14.042 0 0 1 20.838,82.436 A14.042,14.042 0 0 1 17.777,69.264 A14.042,14.042 0 0 1 17.777,55.736 A14.042,14.042 0 0 1 20.838,42.564 A14.042,14.042 0 0 1 27.186,30.641 A14.042,14.042 0 0 1 37.108,21.535 A14.042,14.042 0 0 1 50,17.9Z"/>
           <filter id="seal-soften" x="-10%" y="-10%" width="120%" height="120%">
             <feGaussianBlur stdDeviation="0.35"/>
           </filter>
@@ -263,50 +301,71 @@
            The top is cut away in a V so the card can rise out once the flap is open. -->
       <svg class="envelope__pocket" viewBox="0 0 150 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
         <g filter="url(#env-paper)">
-          <path d="M0,0 L71,43 Q75,46 71,49 L0,100 Z" fill="url(#env-g-side-l)"/>
-          <path d="M150,0 L79,43 Q75,46 79,49 L150,100 Z" fill="url(#env-g-side-r)"/>
+          <path d="M0,0 H8.434 L71,43 Q75,46 71,49 L0,100 Z" fill="url(#env-g-side-l)"/>
+          <path d="M150,0 H141.566 L79,43 Q75,46 79,49 L150,100 Z" fill="url(#env-g-side-r)"/>
           <path d="M0,100 V98 Q38,66 70,48.5 Q75,45.8 80,48.5 Q112,66 150,98 V100 Z"
                 fill="url(#env-g-bottom)" filter="url(#env-fold-shadow)"/>
         </g>
       </svg>
 
-      <!-- Flap: outside face while closed; at the halfway point of the swing it
-           switches to the inside face, where the liner sits inside a margin of paper. -->
+      <!-- Flap: outside face while closed, with one continuous strip of lace along its edge:
+           the lace's straight top band lies on the flap and its scallops hang over the envelope
+           front. The lace is drawn three times, like the seal's relief: shadow (offset
+           down-right), highlight (up-left), then the threads. At the halfway point of the swing
+           the flap switches to its inside face: the liner in a margin of paper, with the lace
+           showing past the edge. -->
       <div class="envelope__flap" aria-hidden="true">
         <svg viewBox="0 0 150 64" preserveAspectRatio="none" focusable="false">
-          <g class="envelope__flap-outside" filter="url(#env-paper)">
-            <use href="#env-flap-shape" fill="url(#env-g-flap)"/>
-            <use href="#env-flap-edge" class="env-flap-rim" clip-path="url(#env-flap-clip)"/>
+          <g class="envelope__flap-outside">
+            <g filter="url(#env-paper)">
+              <use href="#env-flap-shape" fill="url(#env-g-flap)"/>
+            </g>
+            <g clip-path="url(#lace-clip-env)">
+              <use href="#lace-ground" class="lace-net"/>
+              <g transform="translate(0.24 0.32)" filter="url(#lace-soften)">
+                <use href="#lace-threads" class="lace-layer lace-layer--shadow"/>
+              </g>
+              <g transform="translate(-0.15 -0.19)">
+                <use href="#lace-threads" class="lace-layer lace-layer--light"/>
+              </g>
+              <use href="#lace-threads" class="lace-layer"/>
+            </g>
           </g>
-          <g class="envelope__flap-inside" filter="url(#env-paper)">
-            <use href="#env-flap-shape" fill="url(#env-liner-flap)"/>
-            <g clip-path="url(#env-flap-clip)">
-              <use href="#env-flap-edge" class="env-liner-edge"/>
-              <use href="#env-flap-edge" class="env-liner-margin"/>
+          <g class="envelope__flap-inside">
+            <g clip-path="url(#lace-clip-env)">
+              <use href="#lace-ground" class="lace-net"/>
+              <use href="#lace-threads" class="lace-layer"/>
+            </g>
+            <g filter="url(#env-paper)">
+              <use href="#env-flap-shape" fill="url(#env-liner-flap)"/>
+              <g clip-path="url(#env-flap-clip)">
+                <use href="#env-flap-edge" class="env-liner-edge"/>
+                <use href="#env-flap-edge" class="env-liner-margin"/>
+              </g>
             </g>
           </g>
         </svg>
       </div>
 
-      <!-- Wax seal across the tip of the flap, half on the flap and half on the envelope
-           front, so it holds the flap shut. A rounded body, a pressed well with a raised
-           scalloped frame and the embossed monogram (from SHARED.monogram in js/i18n.js).
-           Each raised element is drawn three times: shadow (offset down-right), highlight
-           (up-left), then the face. -->
+      <!-- Oval wax seal across the tip of the flap, half on the flap and half on the envelope
+           front, so it holds the flap shut and hides where the two strips of lace meet.
+           A rounded rim, a pressed field with a raised double scalloped frame, and the
+           embossed monogram (from SHARED.monogram in js/i18n.js). Each raised element is
+           drawn three times: shadow (offset down-right), highlight (up-left), then the face. -->
       <button class="seal" id="seal" type="button" aria-expanded="false"
               data-i18n-aria="openLabel" aria-label="Åbn invitationen">
-        <svg class="seal__wax" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
-          <use href="#seal-blob" fill="url(#seal-g)"/>
-          <use href="#seal-blob" class="seal__lip" fill="none" stroke="url(#seal-lip-g)" clip-path="url(#seal-blob-clip)"/>
-          <ellipse class="seal__shine" cx="33" cy="22" rx="13" ry="5.5" transform="rotate(-32 33 22)" filter="url(#seal-soften)"/>
-          <circle class="seal__well" cx="50" cy="50" r="31"/>
-          <circle class="seal__wall" cx="50" cy="50" r="31" fill="none" stroke="url(#seal-wall-g)" clip-path="url(#seal-well-clip)"/>
+        <svg class="seal__wax" viewBox="0 0 100 125" aria-hidden="true" focusable="false">
+          <use href="#seal-body" fill="url(#seal-g)"/>
+          <use href="#seal-body" class="seal__lip" fill="none" stroke="url(#seal-lip-g)" clip-path="url(#seal-body-clip)"/>
+          <ellipse class="seal__shine" cx="30" cy="22" rx="14" ry="6" transform="rotate(-40 30 22)" filter="url(#seal-soften)"/>
+          <use href="#seal-field" class="seal__well"/>
+          <use href="#seal-field" class="seal__wall" fill="none" stroke="url(#seal-wall-g)" clip-path="url(#seal-field-clip)"/>
           <use href="#seal-frame" class="seal__frame seal__frame--shadow" x="0.55" y="0.7" filter="url(#seal-soften)"/>
           <use href="#seal-frame" class="seal__frame seal__frame--light" x="-0.45" y="-0.55"/>
           <use href="#seal-frame" class="seal__frame"/>
-          <text class="seal__mono seal__mono--shadow" x="50.55" y="50.7" filter="url(#seal-soften)" data-i18n="monogram">E&amp;F</text>
-          <text class="seal__mono seal__mono--light" x="49.55" y="49.45" data-i18n="monogram">E&amp;F</text>
-          <text class="seal__mono" x="50" y="50" data-i18n="monogram">E&amp;F</text>
+          <text class="seal__mono seal__mono--shadow" x="50.55" y="63.2" filter="url(#seal-soften)" data-i18n="monogram">E&amp;F</text>
+          <text class="seal__mono seal__mono--light" x="49.55" y="61.95" data-i18n="monogram">E&amp;F</text>
+          <text class="seal__mono" x="50" y="62.5" data-i18n="monogram">E&amp;F</text>
         </svg>
       </button>
     </div>
