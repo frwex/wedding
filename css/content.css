@@ -1,4 +1,4 @@
-/* Content page: countdown, greeting, week strip, winding timeline, good-to-know notes, details */
+/* Content page: countdown, greeting, week strip, winding timeline and the notes after it, details */
 
 .content {
   display: grid;
@@ -325,27 +325,28 @@
   }
 }
 
-/* Good to know: short notes below the programme, centred, with a short rule between them.
-   role="list" in index.html keeps it announced as a list in Safari despite list-style: none. */
+/* Notes that simply carry on after the end of the programme's winding line: centred, no
+   heading, pulled up close to the last stop, with a short rule between notes. role="list"
+   in index.html keeps it announced as a list in Safari despite list-style: none. */
 
-.info__list {
+.notes {
   --note-gap: 1.4rem;
   display: grid;
   gap: var(--note-gap);
   max-width: 32rem;
-  margin: 1.5rem auto 0;
+  margin: -2rem auto 0;
   padding: 0;
   list-style: none;
   text-align: center;
 }
 
-.info__item {
+.notes__item {
   font-size: 1.3rem;
   line-height: 1.5;
   text-wrap: balance;
 }
 
-.info__item + .info__item::before {
+.notes__item + .notes__item::before {
   content: "";
   display: block;
   width: 2.5rem;

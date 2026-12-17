@@ -35,20 +35,27 @@ test("element ids in index.html are unique", () => {
   assert.deepEqual(all.filter((id, i) => all.indexOf(id) !== i), []);
 });
 
-test("the good-to-know notes come right after the programme, before the details", () => {
-  const sections = [...read("index.html").matchAll(/<section\b[^>]*\bclass="([\w-]+)/g)].map((m) => m[1]);
-  assert.deepEqual(sections.slice(sections.indexOf("program"), sections.indexOf("program") + 3), ["program", "info", "details"]);
+// The notes simply carry on after the end of the programme's winding line: no section or
+// heading of their own, straight after the programme and before the details.
+test("the notes follow straight after the programme, with no heading, before the details", () => {
+  const html = withoutComments(read("index.html"));
+  const programme = html.match(/<section class="program"[\s\S]*?<\/section>/)?.[0];
+  assert.ok(programme, "no programme section in index.html");
+  const after = html.slice(html.indexOf(programme) + programme.length);
+  const notes = after.match(/^\s*(<ul class="notes"[\s\S]*?<\/ul>)\s*<section class="details"/)?.[1];
+  assert.ok(notes, "expected the notes list right after the programme, then the details");
+  assert.doesNotMatch(notes, /<h\d/, "the notes have no heading of their own");
 });
 
-test("every good-to-know note is a list item with its own translated text", () => {
-  const list = read("index.html").match(/<ul class="info__list"[^>]*>([\s\S]*?)<\/ul>/)?.[1];
-  assert.ok(list, "no .info__list in index.html");
+test("every note is a list item with its own translated text", () => {
+  const list = read("index.html").match(/<ul class="notes"[^>]*>([\s\S]*?)<\/ul>/)?.[1];
+  assert.ok(list, "no .notes list in index.html");
   const items = list.match(/<li\b[^>]*>/g) ?? [];
   assert.ok(items.length > 0, "the list has no notes");
   items.forEach((li) => {
-    assert.match(li, /class="info__item"/, `${li} needs class="info__item"`);
-    const key = li.match(/data-i18n="(info\w+)"/)?.[1];
-    assert.ok(key, `${li} needs a data-i18n="info…" key`);
+    assert.match(li, /class="notes__item"/, `${li} needs class="notes__item"`);
+    const key = li.match(/data-i18n="(note\w+)"/)?.[1];
+    assert.ok(key, `${li} needs a data-i18n="note…" key`);
     LANGUAGES.forEach((lang) => assert.ok(STRINGS[lang][key], `"${key}" has no ${lang} text in js/i18n.js`));
   });
 });
