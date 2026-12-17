@@ -1,4 +1,4 @@
-/* Content page: countdown, greeting, week strip, winding timeline, details */
+/* Content page: countdown, greeting, week strip, winding timeline, good-to-know notes, details */
 
 .content {
   display: grid;
@@ -323,6 +323,35 @@
   .js .event:not(.is-visible) .event__text {
     transform: none;
   }
+}
+
+/* Good to know: short notes below the programme, centred, with a short rule between them.
+   role="list" in index.html keeps it announced as a list in Safari despite list-style: none. */
+
+.info__list {
+  --note-gap: 1.4rem;
+  display: grid;
+  gap: var(--note-gap);
+  max-width: 32rem;
+  margin: 1.5rem auto 0;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+}
+
+.info__item {
+  font-size: 1.3rem;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+.info__item + .info__item::before {
+  content: "";
+  display: block;
+  width: 2.5rem;
+  height: 1px;
+  margin: 0 auto var(--note-gap);
+  background: var(--line);
 }
 
 /* Details */

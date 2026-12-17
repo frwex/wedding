@@ -1,27 +1,32 @@
 /*
  * Landing: closed envelope with a wax seal. Tapping the seal adds .is-open and
- * everything below runs as one continuous, overlapping sequence (transitions, not
- * keyframes, so nothing jumps):
+ * everything below runs as one continuous, overlapping sequence:
  *
  *   0 ms     flap swings open, and the seal stuck to it lifts away with it   (--t-flap)
- *   250 ms   card glides up out of the pocket    (--t-card)
- *   750 ms   envelope fades away under the card   (--t-fade)
- *   ≈1.5 s   js/envelope.js starts the scroll to the content
+ *   300 ms   card lifts right out of the envelope, behind its front          (--t-card)
+ *   ≈1.05 s  clear of the envelope, the card comes to the front and drops back down
+ *            over its lower part, its top just above the envelope's, by ≈1.8 s
+ *   ≈4.8 s   after the open envelope has been on show for 3 s, js/envelope.js
+ *            starts the scroll to the content (OPEN_PAUSE_MS)
+ * The flap and seal use transitions; the card's up-and-down path is a keyframe animation.
  *
- * Layers (z-index): back 0 · flap-when-open 1 · card 2 · pocket 3 · flap 4 · seal 6
+ * Layers (z-index): back 0 · flap-when-open 1 · card 2 · pocket 3 · flap 4 · seal 6 ·
+ * card once it's out 7
  * The paper grain, gradients, flap outline, lace, toile liner and seal paint are SVG defs
  * in index.html (.envelope__defs); their colours are the --env-* / --lace-* / --liner-* /
  * --seal-* variables below.
  * Sizes inside the envelope use cqi (1% of the envelope width) so everything scales together.
  */
 
-/* The envelope stays centred, but always with room above it for the flap once it has
-   swung open: the flap is 64% of the envelope's height (the envelope is 3:2), and its lace
-   hangs past the tip by about 7% of the envelope's width. On short screens this pushes the
-   envelope down instead of cutting off the top of the flap. */
+/* The envelope stays centred, but always with room above it for what rises out of it when
+   it opens. The card lifts until it's clear of the envelope: its top then reaches about 60%
+   of the envelope's width above it, higher than the open flap and its lace (about 50%). On
+   short screens this pushes the envelope down instead of cutting off the card, so the
+   envelope also narrows there: that room, the envelope (1.27 envelope widths together) and
+   the hint below it always fit the screen. vh first, for browsers without svh. */
 .landing {
-  --envelope-w: min(88vw, 34rem, 95svh);
-  --flap-room: max(7rem, var(--envelope-w) / 1.5 * 0.64 + var(--envelope-w) * 0.07 + 0.75rem);
+  --envelope-w: min(88vw, 34rem, (100vh - 4.75rem) / 1.27);
+  --open-room: max(7rem, var(--envelope-w) * 0.6 + 0.75rem);
   position: relative;
   display: grid;
   place-items: center;
@@ -29,8 +34,14 @@
   gap: 2rem;
   min-height: 100vh;
   min-height: 100svh;
-  padding: var(--flap-room) 1rem;
+  padding: var(--open-room) 1rem;
   overflow: hidden;
+}
+
+@supports (height: 100svh) {
+  .landing {
+    --envelope-w: min(88vw, 34rem, (100svh - 4.75rem) / 1.27);
+  }
 }
 
 .envelope {
@@ -38,10 +49,8 @@
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --t-seal: 250ms;
   --t-flap: 550ms;
-  --t-card: 950ms;
-  --d-card: 250ms;
-  --t-fade: 600ms;
-  --d-fade: 750ms;
+  --t-card: 1500ms;
+  --d-card: 300ms;
   position: relative;
   width: var(--envelope-w);
   aspect-ratio: 3 / 2;
@@ -413,11 +422,9 @@
 .envelope.is-open .envelope__flap {
   z-index: 1;
   transform: rotateX(180deg);
-  opacity: 0;
   transition:
     transform var(--t-flap) var(--ease-in-out),
-    z-index 0s linear calc(var(--t-flap) / 2),
-    opacity var(--t-fade) ease var(--d-fade);
+    z-index 0s linear calc(var(--t-flap) / 2);
 }
 
 .envelope.is-open .envelope__flap-outside {
@@ -430,20 +437,37 @@
   transition: opacity 0s linear calc(var(--t-flap) / 2);
 }
 
+/* The card lifts out behind the envelope's front, then, once it's clear (halfway through),
+   comes to the front and drops back down over the envelope, a touch larger as if nearer. It
+   ends up covering the envelope's lower part, its top edge about 7% of the envelope's height
+   above the envelope's top edge, with a margin of about 17% left below it. The z-index switch
+   is a delayed transition, so it happens in one step at the top of the lift. The shadow grows
+   over the whole movement. */
 .envelope.is-open .card {
-  transform: translateY(-50%) scale(1.03);
+  z-index: 7;
+  transform: translateY(-13.8%) scale(1.02);
   box-shadow: 0 2cqi 5cqi rgb(0 0 0 / 0.16);
-  transition:
-    transform var(--t-card) var(--ease-out) var(--d-card),
-    box-shadow var(--t-card) ease var(--d-card);
+  animation: card-out var(--t-card) var(--d-card) both;
+  transition: z-index 0s linear calc(var(--d-card) + var(--t-card) * 0.5);
 }
 
-.envelope.is-open :is(.envelope__back, .envelope__pocket) {
-  opacity: 0;
-  transform: translateY(8%);
-  transition:
-    opacity var(--t-fade) ease var(--d-fade),
-    transform var(--t-fade) var(--ease-in-out) var(--d-fade);
+@keyframes card-out {
+  0% {
+    transform: none;
+    box-shadow: 0 0.6cqi 2cqi rgb(0 0 0 / 0.12);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1);
+  }
+
+  /* Clear of the envelope: the card's bottom edge is just above the envelope's top */
+  50% {
+    transform: translateY(-110%) scale(0.97);
+    animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1);
+  }
+
+  100% {
+    transform: translateY(-13.8%) scale(1.02);
+    box-shadow: 0 2cqi 5cqi rgb(0 0 0 / 0.16);
+  }
 }
 
 .card,
@@ -454,8 +478,12 @@
 /* ---- Final state without motion: reduced-motion users, and when JS is off ---- */
 
 @media (prefers-reduced-motion: reduce) {
-  .envelope.is-open :is(.seal, .envelope__flap, .envelope__flap-outside, .envelope__flap-inside, .card, .envelope__back, .envelope__pocket) {
+  .envelope.is-open :is(.seal, .envelope__flap, .envelope__flap-outside, .envelope__flap-inside, .card) {
     transition: none;
+  }
+
+  .envelope.is-open .card {
+    animation: none;
   }
 }
 

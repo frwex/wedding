@@ -57,6 +57,10 @@ const STRINGS = Object.freeze({
     // TODO: last item on the sketch was hard to read; "Natmad" is a guess.
     ev8Time: "Ved midnat", ev8Title: "Natmad",
 
+    // Good to know: one info… key per note (each needs an <li> in .info__list in index.html)
+    infoTitle: "Godt at vide",
+    infoChildren: "Børn er meget velkomne til vielse samt reception - men aftenens fest er forbeholdt de voksne med undtagelse af de helt små ❤️",
+
     detailsTitle: "Detaljer",
     mapLink: "Vis på kort",
     churchTitle: "Kirken",
@@ -109,6 +113,9 @@ const STRINGS = Object.freeze({
     ev6Time: "22:30", ev6Title: "First dance",
     ev7Time: "23:00", ev7Title: "Party",
     ev8Time: "Around midnight", ev8Title: "Midnight snack",
+
+    infoTitle: "Good to know",
+    infoChildren: "Children are very welcome at the ceremony and the reception – but the evening's party is for the adults, with the exception of the very little ones ❤️",
 
     detailsTitle: "Details",
     mapLink: "Show on map",

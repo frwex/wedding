@@ -1,13 +1,14 @@
-// Opens the envelope when the seal is tapped, then glides down to the content.
-// The open animation itself lives in css/envelope.css.
+// Opens the envelope when the seal is tapped, leaves it open for a moment so the guest can
+// take it in, then glides down to the content. The open animation lives in css/envelope.css.
 // Plain script (not an ES module) so the page also works when opened from disk.
 
 (function (W) {
 "use strict";
 
 const OPEN_CLASS = "is-open";
-const SCROLL_DELAY_MS = 250;      // pause after the card settles, before gliding down
-const FALLBACK_MS = 1600;         // in case transitionend never fires
+const OPEN_PAUSE_MS = 3000;       // how long the open envelope stays on show before gliding down
+const CARD_ANIMATION = "card-out"; // the card's lift-and-drop, in css/envelope.css
+const FALLBACK_MS = 2300;         // in case animationend never fires (the card settles at ≈1.8 s)
 const SCROLL_MS = 1100;           // duration of the glide to the content
 const MANUAL_SCROLL_PX = 48;      // if the guest scrolled themselves, don't pull them around
 const INTERRUPT_EVENTS = ["wheel", "touchstart", "keydown", "mousedown"];
@@ -58,23 +59,40 @@ function initEnvelope({ envelope, seal, hint, scrollTarget }) {
     seal.setAttribute("aria-expanded", "true");
     hint?.classList.add("is-hidden");
 
+    // If the guest moves focus on (e.g. tabs past the seal) while the envelope is on show,
+    // they've taken over: don't scroll the page or pull focus back to the content.
     let scheduled = false;
+    let cancelled = false;
+    let timer = 0;
+    const stopWatchingFocus = () => document.removeEventListener("focusin", onFocusMoved);
+    const onFocusMoved = (event) => {
+      if (event.target === seal) return;
+      cancelled = true;
+      clearTimeout(timer);
+      stopWatchingFocus();
+    };
+    document.addEventListener("focusin", onFocusMoved);
+
     const scheduleScroll = () => {
-      if (scheduled) return;
+      if (scheduled || cancelled) return;
       scheduled = true;
-      setTimeout(() => scrollToContent(startY), SCROLL_DELAY_MS);
+      timer = setTimeout(() => {
+        stopWatchingFocus();
+        scrollToContent(startY);
+      }, OPEN_PAUSE_MS);
     };
 
+    // Without motion the envelope is open at once, so the pause starts straight away
     if (reduceMotion || !card) {
-      setTimeout(() => scrollToContent(startY), 600);
+      scheduleScroll();
       return;
     }
     const onCardSettled = (event) => {
-      if (event.target !== card || event.propertyName !== "transform") return;
-      card.removeEventListener("transitionend", onCardSettled);
+      if (event.target !== card || event.animationName !== CARD_ANIMATION) return;
+      card.removeEventListener("animationend", onCardSettled);
       scheduleScroll();
     };
-    card.addEventListener("transitionend", onCardSettled);
+    card.addEventListener("animationend", onCardSettled);
     setTimeout(scheduleScroll, FALLBACK_MS);
   });
 }
