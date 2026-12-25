@@ -387,3 +387,26 @@
   justify-self: center;
   margin-top: 0.4rem;
 }
+
+/* The wish list: a single quiet line under the cards rather than a card of its own */
+.details__aside {
+  max-width: 30rem;
+  margin: 2.25rem auto 0;
+  font-size: 1rem;
+  font-style: italic;
+  line-height: 1.5;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--ink-soft);
+}
+
+.details__aside a {
+  color: inherit;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-underline-offset: 0.2em;
+}
+
+.details__aside a:hover,
+.details__aside a:focus-visible {
+  text-decoration-color: currentColor;
+}
